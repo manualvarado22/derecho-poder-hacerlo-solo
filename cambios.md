@@ -1,0 +1,41 @@
+## Cambios del lote v2.2 (sobre v2.1)
+Solo se tocaron `app.js`, `styles.css` y `NOTAS.md`. El contenido de `guias/`, `paginas.js` e `index.html` es idéntico al de v2.1.
+1. Eliminado «Escuchar este paso» (Escuchar, Pausar, «Escuchar otra vez»), todo el código de `speechSynthesis` y la regla `.btn:disabled`.
+2. «Ayuda» pasa a estar debajo del texto del paso (antes iba encima). La fila solo aparece si el paso tiene ayuda.
+3. Portada reordenada (opción A). El enlace de la cámara sigue justo debajo de «Empezar».
+4. «Saltar al contenido» ya no cambia la ruta ni lleva al inicio: envía el foco a `<main>`.
+5. La barra fija ya no tapa el elemento enfocado: `scroll-padding-bottom` según la altura real de la barra (`--bar-h`). El relleno del pie también la usa. En ventanas de menos de 400 px de alto la barra deja de ser fija.
+6. Avisos de cada paso: ya no son «región» con nombre «Aviso» (se anunciaba doble); son un bloque con «Aviso:» en negrita.
+7. La flecha de «← Volver al inicio» queda oculta al lector.
+8. Opciones de modo: el nombre del radio es solo el título y la descripción va aparte (`aria-labelledby` y `aria-describedby`).
+9. «Cl@ve» se ve igual, pero el lector dice «Clave» (también en `aria-label`, `alt` y anuncios en directo). Título de pestaña sin cambios.
+
+## Cambios del lote v2.3 (sobre v2.2)
+Solo se tocaron `app.js`, `styles.css` y `NOTAS.md`. El contenido de `guias/`, `paginas.js` e `index.html` es idéntico al de v2.2.
+1. «Cl@ve» en línea: el trozo visible lleva la clase `palabra-clave-visible` (`display:inline; font-size:inherit; color:inherit`). La causa era `.guides span{display:block}`; ahora los selectores son de hijo directo (`.guides a>span`, `.opt>span>span`).
+2. «·» oculto al lector en el subtítulo, el índice y el pie de imagen (ayudante `punto` en `app.js`). El título de la pestaña no se toca.
+3. «Ayuda» abierta y con encabezado `<h3>` en modo lector; plegable en modo visual. Estilos `.help h3` y `.help p` en `styles.css`.
+4. «Volver» de la página de alternativas: sin cambios (decisión: se queda como `<a>`).
+5. Botones en la misma fila y navegación con flechas: sin cambios, aplazado hasta probar en otros navegadores y lectores.
+Comprobado solo que el código no tiene errores de sintaxis y que portada, índice, 24 pasos (ambos modos) y página de alternativas se dibujan sin errores.
+
+## Cambios del lote v2.4 (sobre v2.3)
+Se tocaron `app.js`, `styles.css`, `guias/clave-registro.js`, `NOTAS.md` y `cambios.md`.
+1. Barra de progreso oculta al lector.
+2. `aria-label` en «Volver», «Continuar» y «Terminar».
+3. «Último paso de esta guía» visible y en el anuncio.
+4. Nueva pantalla final de prueba (`#<guía>/fin`).
+5. Modo lector sin imágenes ni pie de imagen.
+6. «(se abre en una pestaña nueva)» visible en el enlace oficial.
+7. Paso 12 (modo lector): eliminada la frase sobre la locución.
+8. Notas: retirado el punto de saltarse el paso; `aria-label` en enlaces pasa a «Aplazados».
+
+## Cambios del lote v2.5 (sobre v2.4)
+Archivos: `guias/vida-laboral-sms.js` (nuevo), `app.js`, `paginas.js`, `guias/indice.js`, `index.html`, `styles.css`, `NOTAS.md`, `cambios.md`, `decisiones.md`. `guias/clave-registro.js` no cambia.
+1. Nueva guía «Consultar la vida laboral», vía SMS, 22 pasos.
+2. Nueva pantalla de selección de método con aviso de alta, casilla de confirmación y tres «Método pendiente».
+3. Entrada del índice habilitada («Seguridad Social»).
+4. «Ayuda» siempre abierta en ambos modos y en todas las guías; se quita el botón.
+5. Campos `volver`, `extra` y `sinImagen`; `nota` opcional.
+6. «Mi pantalla es diferente» tiene un texto genérico para guías sin alternativas.
+7. Cambios de texto respecto al HTML de origen: pantallas 1 y 2 pasan a la portada; anexo de ordenador omitido; avisos de seguridad sacados de «Ayuda» (pantallas 3, 12, 16, 20, 23) y uno nuevo en la 4; «•» por dos puntos; textos de las pantallas 3, 8, 13, 15, 21 y 24 ajustados.
