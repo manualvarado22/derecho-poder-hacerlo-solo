@@ -1,3 +1,5 @@
+> **CERRADO:** la guía de vida laboral (vía SMS) se añadió en v2.5. Se conserva como referencia.
+
 # Guías por agregar
 
 ## Instrucciones

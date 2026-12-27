@@ -1,6 +1,9 @@
 <!DOCTYPE html>
+<!-- Único documento HTML de la app (single-page app). Las pantallas las dibuja app.js
+     dentro de <main> según el #fragmento de la URL, sin recargar la página. -->
 <html lang="es">
 <head>
+<!-- lang="es" (arriba) hace que el lector de pantalla pronuncie en español. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El derecho a poder hacerlo solo</title>
@@ -10,19 +13,33 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<!-- Primer elemento del Tab: permite saltar la cabecera. Solo se ve al recibir el foco. -->
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="site-header"><h1>El derecho a poder hacerlo solo</h1></header>
+<!-- Cabecera, igual en todas las pantallas. El título enlaza al inicio y a la derecha
+     está el acceso a «Accesibilidad». El <div> interior centra la columna (styles.css).
+     El icono es decorativo: aria-hidden hace que el lector solo diga el texto. -->
+<header class="site-header"><div>
+<h1><a href="#inicio">El derecho a poder hacerlo solo</a></h1>
+<nav aria-label="Ajustes"><a href="#opciones"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2"/><path d="M3 8h18M12 6v7M12 13l-5 8M12 13l5 8"/></svg><span>Accesibilidad</span></a></nav>
+</div></header>
+<!-- Vacío a propósito: app.js escribe aquí. tabindex="-1" permite enfocarlo por código. -->
 <main id="contenido" tabindex="-1"></main>
+<!-- Menú principal. data-id lo usa render() para marcar la sección actual. -->
 <footer class="site-footer"><nav aria-label="Principal"><ul>
 <li><a href="#inicio" data-id="inicio">Inicio</a></li>
 <li><a href="#acerca" data-id="acerca">Acerca de</a></li>
 <li><a href="#contacto" data-id="contacto">Contacto</a></li>
-<li><a href="#opciones" data-id="opciones">Opciones</a></li>
+<li><a href="#opciones" data-id="opciones">Accesibilidad</a></li>
 </ul></nav></footer>
+<!-- Región en vivo invisible: lo que app.js escriba aquí lo lee el lector de pantalla.
+     Debe existir desde el principio para que los cambios se anuncien. -->
 <div id="anuncios" class="sr-only" role="status" aria-live="polite"></div>
+<!-- El orden importa: primero los datos y al final app.js, que los usa y arranca la app.
+     Para una guía nueva, añadir su <script> antes de app.js. -->
 <script src="guias/clave-registro.js"></script>
 <script src="guias/vida-laboral-sms.js"></script>
 <script src="guias/indice.js"></script>
+<script src="opciones.js"></script>
 <script src="paginas.js"></script>
 <script src="app.js"></script>
 </body>

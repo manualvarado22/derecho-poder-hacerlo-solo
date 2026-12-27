@@ -1,3 +1,8 @@
+// DATOS de una guía: aquí no hay lógica. app.js los dibuja (cover y step).
+// window.GUIAS es un objeto compartido: cada archivo añade su guía con su id, que es
+// también la ruta (#id). El formato de los campos está en NOTAS.md, «Modelo de datos».
+// En cada paso: visual = texto del modo con imágenes; ciegos = modo lector de pantalla.
+// saltarA apunta al id de otro paso. No cambiar textos sin que se pida expresamente.
 window.GUIAS = window.GUIAS || {};
 window.GUIAS["clave-registro"] = {
  "titulo": "Registrarse en Cl@ve",
@@ -6,19 +11,21 @@ window.GUIAS["clave-registro"] = {
  "oficial": "https://sede.agenciatributaria.gob.es",
  "alternativas": "#clave-alternativas",
  "requisitos": [
-  "Tu DNI español original, en vigor y sin funda.",
-  "Un móvil con cámara, micrófono y buena conexión a internet.",
-  "Tu número de móvil personal y un correo electrónico que consultes.",
-  "Un lugar tranquilo, con buena luz y el rostro descubierto."
+  { "icono": "dni", "texto": "Tu DNI español original, en vigor y sin funda." },
+  { "icono": "movil", "texto": "Un móvil con cámara, micrófono y buena conexión a internet." },
+  { "icono": "correo", "texto": "Tu número de móvil personal y un correo electrónico que consultes." },
+  { "icono": "luz", "texto": "Un lugar tranquilo, con buena luz y el rostro descubierto." }
  ],
  "avisos": [
   {
+   "icono": "info",
    "titulo": "Quién puede usar esta vía",
    "texto": [
     "Personas con DNI español en vigor que aún no estén registradas en Cl@ve."
    ]
   },
   {
+   "icono": "camara",
    "titulo": "La cámara y tu DNI",
    "texto": [
     "Tendrás que mostrar las dos caras de tu DNI y tu rostro a la cámara.",
@@ -26,6 +33,7 @@ window.GUIAS["clave-registro"] = {
    ]
   },
   {
+   "icono": "aviso",
    "titulo": "Un paso puede ser difícil sin ver la pantalla",
    "texto": [
     "Durante la grabación puede aparecer una comprobación de seguridad (CAPTCHA, con números en pantalla) y avisos escritos de encuadre.",
@@ -33,6 +41,7 @@ window.GUIAS["clave-registro"] = {
    ]
   },
   {
+   "icono": "reloj",
    "titulo": "Antes de empezar: hay un paso con tiempo limitado",
    "texto": [
     "Esta guía no tiene límite de tiempo, pero el código SMS caduca en poco tiempo.",
@@ -42,6 +51,7 @@ window.GUIAS["clave-registro"] = {
  ],
  "nota": "Contenido provisional basado en las páginas oficiales. Las imágenes son marcadores de posición y las pantallas pueden ser distintas.",
  "pasos": [
+  // ---- Paso 1 ----
   {
    "id": "p1",
    "titulo": "Busca la guía en Google",
@@ -53,6 +63,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": true
   },
+  // ---- Paso 2 ----
   {
    "id": "p2",
    "titulo": "Abre la ayuda de la Agencia Tributaria",
@@ -66,6 +77,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": false
   },
+  // ---- Paso 3 ----
   {
    "id": "p3",
    "titulo": "Prepara todo lo necesario",
@@ -77,6 +89,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": true
   },
+  // ---- Paso 4 ----
   {
    "id": "p4",
    "titulo": "Abre la aplicación Cl@ve",
@@ -90,6 +103,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": false
   },
+  // ---- Paso 5 ----
   {
    "id": "p5",
    "titulo": "Si aparece la presentación, sáltala",
@@ -102,6 +116,7 @@ window.GUIAS["clave-registro"] = {
    "alternativa": false,
    "condicional": true
   },
+  // ---- Paso 6 ----
   {
    "id": "p6",
    "titulo": "Indica tu DNI y la fecha que te piden",
@@ -113,6 +128,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": false
   },
+  // ---- Paso 7 ----
   {
    "id": "p7",
    "titulo": "Elige cómo registrarte",
@@ -124,6 +140,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": true
   },
+  // ---- Paso 8 ----
   {
    "id": "p8",
    "titulo": "Indica tu número de móvil",
@@ -137,6 +154,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": false
   },
+  // ---- Paso 9 ----
   {
    "id": "p9",
    "titulo": "Confirma tu número con el SMS",
@@ -150,6 +168,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": false
   },
+  // ---- Paso 10 ----
   {
    "id": "p10",
    "titulo": "Escribe tu correo electrónico",
@@ -161,6 +180,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": false
   },
+  // ---- Paso 11 ----
   {
    "id": "p11",
    "titulo": "Revisa tus datos y las condiciones",
@@ -172,6 +192,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": true
   },
+  // ---- Paso 12 ----
   {
    "id": "p12",
    "titulo": "Ten preparado el DNI",
@@ -183,6 +204,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": true
   },
+  // ---- Paso 13 ----
   {
    "id": "p13",
    "titulo": "Pulsa «Comenzar»",
@@ -194,6 +216,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": false
   },
+  // ---- Paso 14 ----
   {
    "id": "p14",
    "titulo": "Pulsa «Pedir permisos»",
@@ -207,6 +230,7 @@ window.GUIAS["clave-registro"] = {
    "condicional": true,
    "saltarA": "p17"
   },
+  // ---- Paso 15 ----
   {
    "id": "p15",
    "titulo": "Permite el uso del micrófono",
@@ -219,6 +243,7 @@ window.GUIAS["clave-registro"] = {
    "alternativa": false,
    "condicional": true
   },
+  // ---- Paso 16 ----
   {
    "id": "p16",
    "titulo": "Permite el uso de la cámara",
@@ -231,6 +256,7 @@ window.GUIAS["clave-registro"] = {
    "alternativa": true,
    "condicional": true
   },
+  // ---- Paso 17 ----
   {
    "id": "p17",
    "titulo": "Si aparece una comprobación de seguridad",
@@ -244,6 +270,7 @@ window.GUIAS["clave-registro"] = {
    "condicional": true,
    "saltarA": "p19"
   },
+  // ---- Paso 18 ----
   {
    "id": "p18",
    "titulo": "Introduce los caracteres solicitados",
@@ -256,6 +283,7 @@ window.GUIAS["clave-registro"] = {
    "alternativa": false,
    "condicional": true
   },
+  // ---- Paso 19 ----
   {
    "id": "p19",
    "titulo": "Muestra la parte delantera del DNI",
@@ -267,6 +295,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": true
   },
+  // ---- Paso 20 ----
   {
    "id": "p20",
    "titulo": "Si te lo piden, inclina el DNI",
@@ -279,6 +308,7 @@ window.GUIAS["clave-registro"] = {
    "alternativa": true,
    "condicional": true
   },
+  // ---- Paso 21 ----
   {
    "id": "p21",
    "titulo": "Muestra la parte posterior del DNI",
@@ -290,6 +320,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": true
   },
+  // ---- Paso 22 ----
   {
    "id": "p22",
    "titulo": "Coloca el rostro frente a la cámara",
@@ -303,6 +334,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": true
   },
+  // ---- Paso 23 ----
   {
    "id": "p23",
    "titulo": "Espera a que termine la comprobación",
@@ -314,6 +346,7 @@ window.GUIAS["clave-registro"] = {
    "alt": "Imagen de ejemplo pendiente de añadir.",
    "alternativa": false
   },
+  // ---- Paso 24 ----
   {
    "id": "p24",
    "titulo": "Comprueba el resultado y guarda el justificante",

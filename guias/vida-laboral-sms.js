@@ -1,4 +1,9 @@
 // Guía: Consultar la vida laboral, vía código por SMS.
+// DATOS de una guía: aquí no hay lógica. app.js los dibuja (cover y step).
+// window.GUIAS es un objeto compartido: cada archivo añade su guía con su id, que es
+// también la ruta (#id). El formato de los campos está en NOTAS.md, «Modelo de datos».
+// En cada paso: visual = texto del modo con imágenes; ciegos = modo lector de pantalla.
+// saltarA apunta al id de otro paso. No cambiar textos sin que se pida expresamente.
 window.GUIAS = window.GUIAS || {};
 window.GUIAS['vida-laboral-sms'] = {
   "titulo": "Consultar la vida laboral",
@@ -10,11 +15,11 @@ window.GUIAS['vida-laboral-sms'] = {
     "texto": "Volver a la selección de método"
   },
   "requisitos": [
-    "DNI o NIE, con la letra.",
-    "Un dispositivo con conexión a internet.",
-    "Tu fecha de nacimiento.",
-    "El móvil registrado en la Seguridad Social.",
-    "Estar o haber estado de alta en la Seguridad Social."
+    { "icono": "dni", "texto": "DNI o NIE, con la letra." },
+    { "icono": "dispositivo", "texto": "Un dispositivo con conexión a internet." },
+    { "icono": "calendario", "texto": "Tu fecha de nacimiento." },
+    { "icono": "movil", "texto": "El móvil registrado en la Seguridad Social." },
+    { "icono": "carta", "texto": "Estar o haber estado de alta en la Seguridad Social." }
   ],
   "extra": [
     "Si tu móvil no está registrado en la Seguridad Social, puedes llamar a la Tesorería al 91 541 02 91.",
@@ -22,6 +27,7 @@ window.GUIAS['vida-laboral-sms'] = {
   ],
   "avisos": [],
   "pasos": [
+    // ---- Paso 1 ----
     {
       "id": "p1",
       "titulo": "Cómo funciona la vía SMS",
@@ -33,6 +39,7 @@ window.GUIAS['vida-laboral-sms'] = {
       ],
       "sinImagen": true
     },
+    // ---- Paso 2 ----
     {
       "id": "p2",
       "titulo": "Abre el portal de la Tesorería",
@@ -44,6 +51,7 @@ window.GUIAS['vida-laboral-sms'] = {
       ],
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 3 ----
     {
       "id": "p3",
       "titulo": "Busca «Vida laboral e informes»",
@@ -52,6 +60,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "Las cookies guardan información en el dispositivo. Si ya elegiste tus preferencias, es posible que no aparezca el aviso.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 4 ----
     {
       "id": "p4",
       "titulo": "Accede al servicio guiado",
@@ -60,6 +69,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "También existe un acceso directo al informe. En este recorrido utilizamos el servicio guiado, que orienta mediante preguntas.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 5 ----
     {
       "id": "p5",
       "titulo": "Inicia el servicio guiado",
@@ -68,6 +78,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "El servicio guiado sigue en la pestaña nueva que se abrió en el paso anterior. Puedes dejar abierta la otra pestaña.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 6 ----
     {
       "id": "p6",
       "titulo": "¿Estás o has estado de alta?",
@@ -76,6 +87,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "Si nunca has estado de alta, no podrás obtener este informe y la guía termina aquí en tu caso. Si tienes dudas sobre tu situación, puedes llamar al 91 541 02 91. Mientras no elijas una respuesta, el botón «Continuar» de la web no está disponible y tu lector puede anunciarlo así.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 7 ----
     {
       "id": "p7",
       "titulo": "Elige «Mi vida laboral»",
@@ -84,6 +96,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "Si te equivocas, pulsa «Volver» en la página oficial para revisar tu respuesta anterior. Si «Continuar» no está disponible, comprueba la selección.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 8 ----
     {
       "id": "p8",
       "titulo": "Indica qué necesitas",
@@ -92,6 +105,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "El informe recoge los periodos en los que has estado de alta.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 9 ----
     {
       "id": "p9",
       "titulo": "Consulta tu propia vida laboral",
@@ -100,6 +114,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "«Consultar como apoderado» es para actuar en nombre de otra persona con autorización.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 10 ----
     {
       "id": "p10",
       "titulo": "Elige el método de identificación",
@@ -111,6 +126,7 @@ window.GUIAS['vida-laboral-sms'] = {
       ],
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 11 ----
     {
       "id": "p11",
       "titulo": "Espera a que se abra la identificación",
@@ -121,6 +137,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "condicional": true,
       "saltarA": "p12"
     },
+    // ---- Paso 12 ----
     {
       "id": "p12",
       "titulo": "Selecciona «Vía SMS»",
@@ -129,6 +146,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "El orden de los métodos puede variar. Busca la opción por su nombre.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 13 ----
     {
       "id": "p13",
       "titulo": "Espera a que se abra el formulario",
@@ -139,6 +157,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "condicional": true,
       "saltarA": "p14"
     },
+    // ---- Paso 14 ----
     {
       "id": "p14",
       "titulo": "Escribe tu documento",
@@ -149,6 +168,7 @@ window.GUIAS['vida-laboral-sms'] = {
       ],
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 15 ----
     {
       "id": "p15",
       "titulo": "Escribe tu fecha de nacimiento",
@@ -157,6 +177,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "Después del año hay un campo llamado «Date» y un botón del calendario. No hace falta usarlos: sáltalos.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 16 ----
     {
       "id": "p16",
       "titulo": "Escribe tu móvil",
@@ -165,6 +186,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "Escribe el móvil que tienes registrado en la Seguridad Social. Si no está registrado, puedes llamar a la Tesorería al 91 541 02 91.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 17 ----
     {
       "id": "p17",
       "titulo": "Pide el código por SMS",
@@ -173,6 +195,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "Si aparece un error, escucha o lee el mensaje completo. Revisa el documento, la fecha y el móvil, y vuelve a enviar el formulario. Si tienes dudas, puedes llamar a la Tesorería al 91 541 02 91.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 18 ----
     {
       "id": "p18",
       "titulo": "Confirma el código recibido",
@@ -184,6 +207,7 @@ window.GUIAS['vida-laboral-sms'] = {
       ],
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 19 ----
     {
       "id": "p19",
       "titulo": "Espera a que se abra tu vida laboral",
@@ -194,6 +218,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "condicional": true,
       "saltarA": "p20"
     },
+    // ---- Paso 20 ----
     {
       "id": "p20",
       "titulo": "Descarga tu informe",
@@ -202,6 +227,7 @@ window.GUIAS['vida-laboral-sms'] = {
       "ayuda": "«Rectificar error» sirve para pedir una revisión de datos. Para obtener el PDF utiliza la descarga.",
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 21 ----
     {
       "id": "p21",
       "titulo": "Abre y comprueba el informe",
@@ -213,6 +239,7 @@ window.GUIAS['vida-laboral-sms'] = {
       ],
       "alt": "Ejemplo orientativo de la pantalla de este paso. Imagen pendiente de añadir."
     },
+    // ---- Paso 22 ----
     {
       "id": "p22",
       "titulo": "¿Has conseguido tu informe?",

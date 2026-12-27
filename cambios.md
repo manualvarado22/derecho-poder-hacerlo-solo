@@ -39,3 +39,22 @@ Archivos: `guias/vida-laboral-sms.js` (nuevo), `app.js`, `paginas.js`, `guias/in
 5. Campos `volver`, `extra` y `sinImagen`; `nota` opcional.
 6. «Mi pantalla es diferente» tiene un texto genérico para guías sin alternativas.
 7. Cambios de texto respecto al HTML de origen: pantallas 1 y 2 pasan a la portada; anexo de ordenador omitido; avisos de seguridad sacados de «Ayuda» (pantallas 3, 12, 16, 20, 23) y uno nuevo en la 4; «•» por dos puntos; textos de las pantallas 3, 8, 13, 15, 21 y 24 ajustados.
+
+## Cambios del lote v2.6 (sobre v2.5)
+1. «Empezar» se anuncia como «Empezar esta guía».
+2. Modo lector: botones apilados, barra dentro del contenido, «Continuar» encima de «Volver» y aviso «Mi pantalla es diferente» justo bajo su botón.
+3. Enlace «Salir de la guía» tras el título de cada paso.
+4. El título de la cabecera lleva al inicio.
+5. La URL del inicio queda sin «#inicio».
+6. El modo se recuerda al refrescar (`sessionStorage`).
+7. Retirada la etiqueta «En esta guía».
+8. Código comentado. En `guias/` solo se añadieron comentarios.
+
+## Cambios del lote v2.7 (sobre v2.6)
+Archivos: `opciones.js` (nuevo), `index.html`, `app.js`, `paginas.js`, `styles.css`, `guias/clave-registro.js`, `guias/vida-laboral-sms.js`, `NOTAS.md`, `cambios.md`, `decisiones.md`. No cambia ningún texto de los pasos.
+1. Diseño del fork aplicado dentro de `styles.css`: colores, contrastes, títulos, ancho, avisos, tarjetas y opciones de modo.
+2. Iconos en la cabecera, «Volver» de la portada, requisitos, avisos y opciones de modo.
+3. «Opciones» pasa a «Accesibilidad»: tamaño del texto y contraste. Enlazada en la cabecera y en el menú.
+4. Guías: `requisitos` pasa a `{icono, texto}` y los avisos de Cl@ve tienen `icono`.
+5. «Volver» de las páginas auxiliares recuerda un origen por página, para evitar un bucle entre «Otras formas de registrarte» y «Accesibilidad».
+Comprobado en Chromium: sin errores de JavaScript ni desplazamiento horizontal en las pantallas de las dos guías, en ambos modos, a 1000 y 320 px (también con texto al 200 % en contraste oscuro). No comprobado con lectores de pantalla ni otros navegadores, ni con herramientas de accesibilidad.

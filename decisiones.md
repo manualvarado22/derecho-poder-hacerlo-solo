@@ -4,7 +4,7 @@
 - **Varios métodos (v2.5)**: una guía por método, con selección previa. El índice muestra solo el organismo; la vía aparece en la selección y en el subtítulo.
 - **Requisito de alta (v2.5)**: se avisa en la selección. La casilla es informativa: no bloquea ni se guarda.
 - **Métodos sin guía (v2.5)**: texto numerado («Método pendiente 1»…), no enlaces inactivos.
-- **Dos modos**, que se eligen en la portada de la guía (radio) y se cambian en cualquier paso: «Con imágenes y texto» y «Con lector de pantalla». En modo lector se muestra el texto `ciegos` y no se dibujan la imagen ni su pie (v2.4). La elección está solo en memoria; no se guarda nada en el navegador.
+- **Dos modos**, que se eligen en la portada de la guía (radio) y se cambian en cualquier paso: «Con imágenes y texto» y «Con lector de pantalla». En modo lector se muestra el texto `ciegos` y no se dibujan la imagen ni su pie (v2.4). La elección se guarda en `sessionStorage` (v2.6).
 - **Voz del navegador retirada (v2.2)**: se quitó «Escuchar este paso» (con «Pausar» y «Escuchar otra vez») para centrarse en que la app sea accesible con teclado y lector de pantalla. Cómo era: `speechSynthesis`, `es-ES`, sin audio automático, «Cl@ve» se leía como «Clave». Problemas que tenía: la pausa no funcionaba y no había «Detener». Si se retoma: guardar la referencia a la locución, hacer `resume()` tras `cancel()`, plantear la pausa por frases (la nativa falla en varios móviles) y añadir «Detener». Idea aplazada ligada a la voz: en pantalla 2 o 3 acciones cortas por paso, con el nombre del botón en negrita, y el texto completo del PDF solo como locución.
 - **«Cl@ve» y lectores de pantalla (v2.2)**: en los datos y textos se sigue escribiendo «Cl@ve». `app.js` (`claveParaLector`) lo sustituye al dibujar por un `<span aria-hidden>Cl@ve</span>` visible y un `<span class="sr-only">Clave</span>` para el lector. `aria-label`, `alt` y los anuncios en directo usan «Clave». El título de la pestaña se queda con «Cl@ve». Limitación: al copiar el texto puede salir «Cl@veClave».
 - **Imágenes**: de momento un marcador de posición sencillo («Aquí irá la imagen de este paso»). Los círculos de colores se eliminaron.
@@ -20,3 +20,10 @@
 - **«Ayuda» según el modo (v2.3)**: en modo visual es un botón plegable (como antes). En modo lector no hay botón: aparece siempre abierta, con un `<h3>` «Ayuda» y su texto, debajo del texto del paso. «Mi pantalla es diferente» sigue plegado en ambos modos.
 - **«Volver» en «Otras formas de registrarte» (v2.3)**: se queda como enlace `<a>`, no como botón. Cambia la ruta (`#hash`) y es coherente con «Empezar», «Volver» y «Continuar» de la guía. El «Visitar enlace» es verbosidad de Orca y se puede desactivar en sus ajustes. Si algún día se cambia a botón, cambiar todos los «Volver» por coherencia.
 - **No pasa a la web**: la página 25 del PDF (comprobaciones internas), las cabeceras «Guía para revisión» y los pies de página.
+- **Recordar el modo (v2.6)**: `sessionStorage`, solo «visual» o «lector», mientras dure la pestaña. No `localStorage`, para no dejarlo a la siguiente persona que use el dispositivo.
+- **Orden en modo lector (v2.6)**: «Continuar» arriba y «Volver» abajo, cambiando el orden en el HTML. En modo visual no cambia.
+- **URL del inicio (v2.6)**: los enlaces siguen usando `#inicio` y se limpia con `history.replaceState`.
+- **Páginas independientes (v2.6)**: aplazado; se mantiene single-page.
+- **Diseño del fork (v2.7)**: se toman estilos e iconos, sin cambiar la estructura: un solo `styles.css`, Google Fonts y el orden de la portada.
+- **Accesibilidad (v2.7)**: solo tamaño del texto y contraste, en `sessionStorage`. El modo se elige en cada guía.
+- **Cita presencial (v2.7)**: aplazada; se revisará aparte. Ver «Cambios del fork no aplicados» en `NOTAS.md`.
