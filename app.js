@@ -161,7 +161,10 @@
       '<h3>La página oficial donde se hace este trámite es:</h3>' +
       '<a class="btn" href="' + esc(g.oficial) + '" target="_blank" rel="noopener noreferrer"><span>Abrir la página oficial (se abre en una pestaña nueva)</span></a>' +
       '<p class="url">' + esc(g.oficial.replace('https://', '')) + '</p>' +
-      '<fieldset class="modo"><legend>¿Cómo quieres que te acompañemos?</legend>' +
+      // La explicación va antes de las opciones para que se lea antes de llegar a ellas.
+      // aria-describedby la asocia al grupo, para que el lector pueda anunciarla al entrar con Tab.
+      '<fieldset class="modo" aria-describedby="modo-ayuda"><legend>¿Cómo quieres que te acompañemos?</legend>' +
+      '<p id="modo-ayuda">Selecciona el modo de acompañamiento más apropiado para ti. Puedes cambiar de modo en cualquier paso de la guía.</p>' +
       opcion('visual', 'ojo', 'Con imágenes y texto', 'Verás una pantalla de ejemplo y las indicaciones con números.') +
       opcion('lector', 'cascos', 'Con lector de pantalla', 'Textos pensados para escucharse, sin referencias a imágenes ni círculos.') +
       '</fieldset>' +
@@ -202,12 +205,17 @@
       (n === total ? '<p style="margin:0"><strong>Último paso de esta guía</strong></p>' : '') +
       '<div class="progress" aria-hidden="true"><span style="width:' + (n / total * 100) + '%"></span></div>' +
       '<h2 id="foco" tabindex="-1">' + esc(s.titulo) + '</h2>' +
-      '<a class="back" href="#' + id + '">Salir de la guía</a>' +
+      '<a class="back" href="#' + id + '">Salir de la guía (volver a la portada)</a>' +
       (s.condicional ? '<p class="cond"><strong>Este paso solo aparece a veces.</strong> Si no te ha aparecido, ' + (skip ? 'usa el botón «No me ha aparecido».' : 'pulsa «Continuar».') + '</p>' : '') +
       (s.avisos || []).map(function (a) { return '<div class="warn"><p><strong>Aviso:</strong> ' + esc(a) + '</p></div>'; }).join('') +
       '<div class="demo' + (lector || s.sinImagen ? ' solo">' : '"><figure><figcaption>' + punto('Ejemplo · no es la pantalla oficial') + '</figcaption>' + visual + '</figure>') +
       '<div class="panel"><p>' + esc(texto) + '</p></div></div>' +
       (s.ayuda ? '<div class="help" id="ayuda"><h3>Ayuda</h3><p>' + esc(s.ayuda) + '</p></div>' : '') +
+      // Guías de demostración: opciones que existen en la web oficial pero que la guía no sigue.
+      // Son texto y no botones deshabilitados, para que se lean y no confundan al usar Tab.
+      (s.noDisponibles ? '<h3>Otras opciones (no disponibles en esta demostración)</h3><ul class="guides" role="list">' +
+        s.noDisponibles.opciones.map(function (o) { return '<li><span class="pendiente">' + esc(o) + '</span></li>'; }).join('') +
+        '</ul><p>Esta guía todavía no está completa y sigue la opción «' + esc(s.noDisponibles.sigue) + '».</p>' : '') +
       (s.alternativa && g.alternativas ? '<div class="alt"><strong>¿Prefieres no usar la cámara?</strong><a class="btn" href="' + esc(g.alternativas) + '">Otras formas de registrarte en Cl@ve</a></div>' : '') +
       (skip ? '<a class="btn" href="#' + id + '/paso-' + skip + '">No me ha aparecido: ir al paso ' + skip + '</a>' : '') +
       // Modo lector: el aviso queda entre los dos botones (justo bajo el que lo abre) y
@@ -257,14 +265,11 @@
         var inner = '<strong>' + esc(e.titulo) + '</strong><span>' + punto(e.desc || '') + '</span>';
         return e.id
           ? '<li><a href="#' + e.id + '">' + inner + '</a></li>'
-          : '<li><a href="#" class="muerto" aria-disabled="true">' + inner + '<span>Próximamente</span></a></li>';
+          // Sin guía todavía: es texto y no un enlace, para no ofrecer algo que no hace nada.
+          : '<li><div class="pendiente">' + inner + '<span>Próximamente</span></div></li>';
       }).join('') + '</ul>';
     }
     main.innerHTML = '<h2 id="foco" tabindex="-1">' + esc(p.titulo) + '</h2>' + p.html + list;
-    // Guías «Próximamente»: el enlace no hace nada.
-    Array.prototype.forEach.call(main.querySelectorAll('.muerto'), function (l) {
-      l.addEventListener('click', function (e) { e.preventDefault(); });
-    });
     // [data-back]: vuelve a la pantalla desde la que se llegó; si no la hay, usa el href.
     Array.prototype.forEach.call(main.querySelectorAll('[data-back]'), function (l) {
       l.addEventListener('click', function (e) { e.preventDefault(); location.hash = origen[parse().id] || l.getAttribute('href'); });

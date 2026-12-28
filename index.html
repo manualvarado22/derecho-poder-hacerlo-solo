@@ -19,7 +19,9 @@
      está el acceso a «Accesibilidad». El <div> interior centra la columna (styles.css).
      El icono es decorativo: aria-hidden hace que el lector solo diga el texto. -->
 <header class="site-header"><div>
-<h1><a href="#inicio">El derecho a poder hacerlo solo</a></h1>
+<!-- aria-label: el lector añade a dónde lleva el enlace sin cambiar lo que se ve. Empieza por
+     el texto visible (sirve para el control por voz). Si cambia el título, cambiar los dos. -->
+<h1><a href="#inicio" aria-label="El derecho a poder hacerlo solo, regresar a la página de inicio">El derecho a poder hacerlo solo</a></h1>
 <nav aria-label="Ajustes"><a href="#opciones"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="4" r="2"/><path d="M3 8h18M12 6v7M12 13l-5 8M12 13l5 8"/></svg><span>Accesibilidad</span></a></nav>
 </div></header>
 <!-- Vacío a propósito: app.js escribe aquí. tabindex="-1" permite enfocarlo por código. -->
@@ -37,6 +39,7 @@
 <!-- El orden importa: primero los datos y al final app.js, que los usa y arranca la app.
      Para una guía nueva, añadir su <script> antes de app.js. -->
 <script src="guias/clave-registro.js"></script>
+<script src="guias/cita-aeat.js"></script>
 <script src="guias/vida-laboral-sms.js"></script>
 <script src="guias/indice.js"></script>
 <script src="opciones.js"></script>

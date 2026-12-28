@@ -7,6 +7,8 @@ Web app demo con guías paso a paso para hacer trámites en España. Pensada par
 
 Guías (v2.5): **Consultar la vida laboral, vía SMS** (22 pasos; texto tomado de `por-agregar/`, ahora se edita en su `.js`) y **Registrarse en Cl@ve (registro básico por videoidentificación, Agencia Tributaria)**, 24 pasos. Su fuente es un PDF de revisión (`Registro_Clave_accesible.pdf`), que ya no hace falta subir salvo que se vaya a revisar el contenido de los pasos.
 
+**v2.8:** se añade **Pedir cita presencial en la Agencia Tributaria** (`guias/cita-aeat.js`, ruta `#cita-aeat`) como **demostración**: 34 pasos, una sola ruta (cita para ti, con NIF o NIE y sin carta). No tiene ramas.
+
 ## Reglas de trabajo con Claude
 - No generar nada hasta que yo lo apruebe: primero explicar el plan, luego construir.
 - Cambios puntuales: modificar solo los archivos afectados, sin reescribir todo.
@@ -25,7 +27,7 @@ Guías (v2.5): **Consultar la vida laboral, vía SMS** (22 pasos; texto tomado d
 - `styles.css`: todos los estilos, en un solo archivo. Los colores son variables en `:root` y los temas de contraste solo cambian esas variables: no escribir colores a mano en las reglas. Fuente Atkinson Hyperlegible (Google Fonts).
 - `opciones.js` (v2.7): tamaño del texto y contraste, guardados en `sessionStorage`. Se carga antes que `paginas.js` y `app.js`.
 - `paginas.js`: páginas que no son guías (`inicio`, `acerca`, `contacto`, `opciones`, `clave-alternativas`). Es HTML escrito a mano.
-- `guias/indice.js`: lista de guías de la página de inicio. Sin `id` sale como «Próximamente».
+- `guias/indice.js`: lista de guías de la página de inicio. Sin `id` sale como «Próximamente», en un recuadro discontinuo y sin enlace.
 - `guias/clave-registro.js` y `guias/vida-laboral-sms.js`: datos de cada guía.
 
 Rutas: `#inicio`, `#clave-registro` (portada), `#clave-registro/paso-N`, `#clave-registro/fin`, `#clave-alternativas`, `#vida-laboral` (selección de método), `#vida-laboral-sms`.
@@ -49,6 +51,7 @@ Cada paso:
 - `alternativa` (true): muestra el recuadro «Otras formas de registrarte en Cl@ve» (pasos 1, 3, 7, 11, 12, 16, 19, 20, 21, 22).
 - `condicional` (true): etiqueta «Este paso solo aparece a veces» (pasos 5, 14, 15, 16, 17, 18, 20).
 - `saltarA` (id de otro paso): botón «No me ha aparecido» (14 → p17, 17 → p19). Los saltos usan ids, no números.
+- `noDisponibles` (v2.8, `{sigue, opciones[]}`): muestra en recuadros discontinuos las opciones que la demostración no desarrolla y dice cuál sigue la guía.
 
 Los textos salieron del PDF por un script de un solo uso, que no está en el ZIP. Desde ahora se editan a mano en `clave-registro.js`. El reparto entre `avisos` y `ayuda` lo hizo ese script por frases y puede estar mal en algún paso.
 
@@ -69,15 +72,8 @@ Cada método es una guía independiente. El índice enlaza a una página de sele
 2. Añadir `{ id, titulo, desc }` en `guias/indice.js`.
 3. Si tiene alternativas sin cámara, crear su página en `paginas.js` y poner su ruta en `alternativas`.
 ## Bugs conocidos, problemas por solucionar y cambios por realizar
-Ignorar en esta revisión. Quedan para la siguiente.
-- Cuando la app se carga por completo la primera vez, en la página de inicio, el foco está en el heading “Guías para hacer trámites por tu cuenta”, pero al presionar shift (left o right) el foco pasa al título en la barra de navegación, que recientemente se ha convertido en un link que regresa al inicio. ¿Por qué tan solo presionar shift cambia el foco sin presionar shift + tab? Pregunta lo necesario.
-- En la portada de las guías, al llegara la sección ¿Cómo quieres que te acompañemos? Quiero agregar un texto descriptivo después de cómo quieres que te acompañemos y antes de los radio buttons que indique “Selecciona el modo de acompañamiento más apropiado para ti. Puedes cambiar de modo en cualquier paso de la guía”. Mi intención es que usuarios con poca experiencia navegando en internet, completando formularios y especialmente personas ciegas sepan que deben elegir una opción. ¿Entendido? Dime si es posible sin romper el sitio y si afecta la accesibilidad.
-- Quiero que el link “Salir de la guía” reciéntemente agregado anuncie en lector de pantalla “Salir de la guía (regresa a la portada de esta guía). ¿Entendido? ¿Es mejor anunciar esto solo para lectores de pantalla, o que el texto del link lo indique directamente?
-- Al entrar al botón “Mi pantalla es diferente” en modo lector, aunque los botones ahora esten apilados, continua el mismo behaviour de que mientras el foco está en ese lector, las flechas arriba y abajo hacen scroll en la página. Esto solamente ocurre al entrar a este botón presionando tab. Si llego allí leyendo con la flecha de abajo, funciona correctamente y las flechas continúan leyendo el contenido. ¿Necesitas más detalles o pruebas? Pregunta lo necesario antes de generar una solución.
-- Mientras se utiliza una guía, si un usuario presiona el título de la barra de navegación que ahora es un link al inicio de la app, preguntar al usuario si esta seguro de regresar. Esto es importante para el modo lector de pantalla, para que un usuario no se salga por accidente de la guía. ¿Esto es posible? Explícame por qué no sería una buena idea y cuál sería el impacto en la accesbilidad si lo tiene. Pregunta lo necesario antes de proceder.
-- El título de la barra de navegación que ahora es un link al inicio de la app debería anunciar “Regresar a la página de inicio” para lectores de pantalla. ¿Es posible?
-- En las opciones de accesibilidad actualmente se lee “Los cambios se aplican al momento”. Indicar con mayor claridad que los cambios aplicados se pierden al cerrar la página y que deberán seleccionarse nuevamente al volver a abrir. ¿Entendido?
-- En el índice de la página de inicio, algunas guías son placeholders que no son clickables. Quiero que estas guías placeholder se vean como los “método pendiente” de la guía de Consultar la vida laboral, con los bordes estilo dashed. ¿Queda claro? Pregunta lo que necesites, no procedas si algo no es seguro.
+- Cuando la pantalla de inicio carga, el foco está en el <h2> “Guías para hacer trámites por tu cuenta”. Al presionar `shift + tab`, el foco sale de la página a las opciones del navegador. Debo continuar presionando `tab` hasta regresar el foco al sitio. Quiero que el foco vaya a “Accesibilidad” y luego al link del título de la barra de navegación al usar `shift + tab` on page load. ¿Queda claro? Pregunta lo que necesites.
+- En la portada de los trámites, bajo “Lo que necesitas para este trámite”, los requisitos con íconos se muestran en una grid de dos columnas en algunos tamaños de pantalla. Por ejemplo, en la primera fila muestra “DNI o NIE y tu nombre y apellidos.” y “Móvil, tableta u ordenador con internet.”, uno en cada columna. Usando lector de pantalla, el lector lee todo en una sola línea, por lo que el usuario no puede recorrer cada <li> con las flechas de arriba y abajo. Mostrar cada requisitio en una línea o fila. ¿Entendido? Dime si no queda claro. Pregunta lo necesario.
 
 ### Aplazados a propósito (no tocar hasta que se decida):
 - **Nombre del botón de salto:** permitir que cada guía lo defina (p. ej. «No me corresponde: saltar este paso»). Hoy es «No me ha aparecido».
@@ -90,10 +86,9 @@ Ignorar en esta revisión. Quedan para la siguiente.
 - **Flechas y botones en la misma fila (Orca, Linux Mint):** en «Mi pantalla es diferente» / «Cambiar al lector de pantalla» y en «Volver» / «Continuar», con las flechas arriba/abajo el cursor del lector llega al primer botón pero no al segundo; solo se llega con Tab. Hipótesis (sin confirmar): los dos botones comparten línea visual (fila flex: `.row` y `.bar div`), y el lector los trata como una sola línea. Las flechas no mueven el foco por diseño y no se debe forzar con JavaScript (roving tabindex o manejadores de teclas), porque chocaría con el modo exploración de los lectores. Posible solución: que cada botón ocupe su propia línea (apilados siempre, o solo en modo lector). En v2.6 se apilan solo en modo lector; en modo visual siguen en fila. Falta probarlo.
 - **Firefox, modo responsive:** se pierden los botones «Volver» y «Continuar» anclados abajo (`.bar`, `position:fixed`). No ocurre en Chrome. Sin diagnosticar.
 - **Anuncio doble:** al cambiar de paso se enfoca el título y además se actualiza la región `aria-live`. Confirmar al probar con lector de pantalla.
-- **Guías «Próximamente»:** son enlaces `href="#"` con `aria-disabled`. Valorar convertirlas en texto simple.
 - Otras ideas sin decidir: no mover el foco ni anunciar en la primera carga de la página.
 
-- **Orca + Firefox (Linux Mint), flechas en «Mi pantalla es diferente»:** en un paso, al llegar con Tab a ese botón, las flechas arriba/abajo hacen scroll en vez de leer. Al pasar con Tab al botón siguiente, la lectura se reanuda. Causa desconocida. Repetir la prueba con v2.6.
+- **Orca + Firefox (Linux Mint), flechas en «Mi pantalla es diferente»:** en un paso, al llegar con Tab a ese botón, las flechas arriba/abajo hacen scroll en vez de leer. Al pasar con Tab al botón siguiente, la lectura se reanuda. **Aplazado en v2.9.** Hipótesis sin probar en Orca: un botón con `aria-expanded` activa el modo foco y las flechas pasan a la página (según una revisión del código de Orca 46.1, https://github.com/openedx/frontend-app-authoring/pull/3431). Prueba: llegar con Tab, pulsar Orca+A y usar las flechas. Posible solución: en modo lector, mostrar el texto siempre, sin botón.
 - **Páginas HTML independientes** (portadas, Contacto, Acerca de…): aplazado. La app sigue siendo single-page.
 - **Etiqueta «En esta guía»:** retirada en v2.6. Idea: indicar si la acción se hace en la guía o en la web del trámite; falta decidir cuándo mostrarla.
 
@@ -101,10 +96,21 @@ Pendiente de comprobar con pruebas manuales:
 - «Cl@ve» se lee como «Clave» en lectores de pantalla.
 - Navegación completa con teclado y con lector de pantalla (ver lista de pruebas más abajo).
 
+## Pruebas manuales pendientes de v2.9 (las hace el propietario)
+- Portada: al entrar con Tab en las opciones de modo, ¿se oye el texto de ayuda? Leyendo con flechas, se oye antes de las opciones.
+- Título de la cabecera: como enlace y al navegar por encabezados se oye «…, regresar a la página de inicio».
+- Índice: las guías «Próximamente» se leen, pero no reciben el foco con Tab.
+
 ## Pruebas manuales pendientes de v2.7 (las hace el propietario)
 - Con lector de pantalla: botón «Accesibilidad» de la cabecera, página de ajustes (se anuncia «Cambio aplicado») y «Volver».
 - Portada: las tarjetas se leen como lista y los iconos no se anuncian.
 - Los tres contrastes y los cuatro tamaños, en móvil y con zoom. Alto contraste de Windows.
+
+## Pendiente de la demostración de cita presencial (v2.8)
+- Sin probar en navegador ni con lectores de pantalla.
+- Paso 11 de la demo (p22): el fork no lo verificó y su texto cita un círculo de ejemplo que no se ve.
+- El fork tampoco recorrió la web real desde «Para qué» (p16 en adelante).
+- Quien no vea una cita presencial sin usar filtros no puede seguir con la guía.
 
 ## Cambios del fork no aplicados (referencia para futuras revisiones)
 Fork revisado: `el-derecho-v3.0` (25/12/2026). Sus números de versión (2.7 a 3.0) **no** son los de esta rama: nuestra v2.7 es otra cosa. Guardar el ZIP del fork, porque aquí no se copió su código.
@@ -112,7 +118,7 @@ Fork revisado: `el-derecho-v3.0` (25/12/2026). Sus números de versión (2.7 a 3
 ### Guías y contenido
 | Cambio del fork | Motivo o limitación |
 | --- | --- |
-| Guía «Pedir cita presencial en la Agencia Tributaria» (`guias/cita-aeat.js`, 57 pasos) | Aplazada por el propietario: se revisará aparte. Necesita cambios en `app.js` y estilos. Su informe reconoce partes sin comprobar (paso 22 y recorrido real desde el paso 16) |
+| Guía «Pedir cita presencial en la Agencia Tributaria» (`guias/cita-aeat.js`, 57 pasos) | Añadida en v2.8 solo como demostración de una ruta. Siguen pendientes las ramas, las partes, los finales propios y los dibujos |
 | Práctica simulada (`guias/practica-cita.js`, 19 pantallas) | Aplazada a otra iteración. Depende de la guía de la cita |
 | Caminos con varias salidas, partes y pantallas finales propias | Aplazado: cambio muy sustancial |
 | Listas numeradas y pasos largos separados | No pedido |

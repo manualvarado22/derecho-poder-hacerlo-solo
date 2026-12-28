@@ -19,7 +19,7 @@ window.PAGINAS = {
   opciones: {
     titulo: 'Accesibilidad',
     // Los radios los genera opciones.js. data-back: «Volver» regresa a la pantalla anterior.
-    html: '<p class="sub">Los cambios se aplican al momento.</p>' + window.OPCIONES.html() +
+    html: '<p class="sub">Los cambios se aplican al momento. Si cierras esta pestaña, tendrás que elegirlos de nuevo.</p>' + window.OPCIONES.html() +
       '<a class="btn primary" href="#inicio" data-back>Volver</a>'
   }
 };

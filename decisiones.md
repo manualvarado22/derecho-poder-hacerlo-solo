@@ -26,4 +26,9 @@
 - **Páginas independientes (v2.6)**: aplazado; se mantiene single-page.
 - **Diseño del fork (v2.7)**: se toman estilos e iconos, sin cambiar la estructura: un solo `styles.css`, Google Fonts y el orden de la portada.
 - **Accesibilidad (v2.7)**: solo tamaño del texto y contraste, en `sessionStorage`. El modo se elige en cada guía.
-- **Cita presencial (v2.7)**: aplazada; se revisará aparte. Ver «Cambios del fork no aplicados» en `NOTAS.md`.
+- **Cita presencial (v2.8)**: entra como demostración en línea recta, para cambiar lo mínimo. Las opciones sin desarrollar son texto en recuadros discontinuos, no botones deshabilitados. Marcadores de posición en lugar de los dibujos del fork. Es una excepción acotada: las ramas reales siguen sin decidir.
+- **Título de la cabecera (v2.9)**: `aria-label` que empieza por el texto visible. Se usa la misma frase en todas las pantallas, también en el inicio. También se oye al navegar por encabezados.
+- **Sin confirmación al salir por el título (v2.9)**: descartada. No hay datos que perder, «Atrás» devuelve al paso y el resto de salidas no preguntan.
+- **«Salir de la guía (volver a la portada)» (v2.9)**: en texto visible, para todas las personas, no solo para lectores.
+- **Guías pendientes (v2.9)**: texto sin enlace, con el mismo borde que «Método pendiente».
+- **Foco al pulsar Shift (v2.9)**: cerrado sin cambios; no ha vuelto a ocurrir.

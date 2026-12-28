@@ -99,14 +99,12 @@ h3{color:var(--navy);font-size:1.5rem;line-height:1.25;margin:1.5rem 0 .5rem}
 .bar.en-flujo .btn{flex:none}
 /* Enlaces «Volver al inicio», «Salir de la guía», etc. */
 .back{display:inline-flex;align-items:center;gap:.25rem;min-height:3rem;color:var(--teal);font-weight:700}
-/* Lista de guías y de métodos. .muerto = «Próximamente». */
+/* Lista de guías y de métodos. */
 .guides{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.75rem}
 .guides a{display:block;background:var(--card);border:2px solid var(--teal);border-radius:12px;padding:.9rem 1.1rem;color:var(--ink);text-decoration:none;min-height:3.25rem}
 .guides a:hover{background:var(--info-bg)}
 .guides strong{display:block;color:var(--teal);text-decoration:underline;font-size:1.2rem}
 .guides a>span{display:block;color:var(--muted);font-size:1rem}
-.guides .muerto{border-color:var(--line);cursor:not-allowed}
-.guides .muerto strong{color:var(--muted)}
 /* Menú inferior. */
 .site-footer{width:calc(100% - 2rem);max-width:var(--ancho);margin:2rem auto 0;padding:1rem 0;border-top:2px solid var(--line)}
 .site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
@@ -145,8 +143,12 @@ body.pasos .site-footer{padding-bottom:calc(var(--bar-h,6rem) + 1rem)}
 .help h3{margin:0 0 .25rem}
 .help p{margin:0}
 
-/* Métodos sin guía todavía: texto, no enlaces. */
+/* Guías y métodos sin terminar («Próximamente», «Método pendiente»): texto, no enlaces. */
 .guides .pendiente{display:block;padding:1rem;border:2px dashed currentColor;border-radius:8px}
+/* Guía pendiente del índice: título sin aspecto de enlace (ni color ni subrayado) y
+   descripción y «Próximamente» en líneas separadas. */
+.guides .pendiente strong{color:inherit;text-decoration:none}
+.guides div.pendiente>span{display:block;font-size:1rem}
 
 /* Texto «Muy grande» o «Máximo»: se apila lo que no cabe en una línea y la barra deja de
    estar fija, para que no ocupe media pantalla. */

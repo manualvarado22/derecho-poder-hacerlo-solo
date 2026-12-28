@@ -58,3 +58,17 @@ Archivos: `opciones.js` (nuevo), `index.html`, `app.js`, `paginas.js`, `styles.c
 4. Guías: `requisitos` pasa a `{icono, texto}` y los avisos de Cl@ve tienen `icono`.
 5. «Volver» de las páginas auxiliares recuerda un origen por página, para evitar un bucle entre «Otras formas de registrarte» y «Accesibilidad».
 Comprobado en Chromium: sin errores de JavaScript ni desplazamiento horizontal en las pantallas de las dos guías, en ambos modos, a 1000 y 320 px (también con texto al 200 % en contraste oscuro). No comprobado con lectores de pantalla ni otros navegadores, ni con herramientas de accesibilidad.
+
+## Cambios del lote v2.8 (sobre v2.7)
+Archivos: `guias/cita-aeat.js` (nuevo), `app.js`, `index.html`, `guias/indice.js`, `NOTAS.md`, `cambios.md`, `decisiones.md`. Las otras guías y `styles.css` no cambian.
+1. Demostración «Pedir cita presencial en la Agencia Tributaria», 34 pasos de una sola ruta.
+2. Campo nuevo `noDisponibles` para mostrar opciones sin desarrollar.
+3. Respecto al fork: URL oficial añadida; portada con aviso de demostración y sin el requisito de la carta; advertencias de «Ayuda» pasadas a `avisos` (pasos p1, p7 y p39 a p42); la nota de pantalla variable pasa a `variacion`; sin dibujos, práctica ni finales propios.
+
+## Cambios del lote v2.9 (sobre v2.8)
+Archivos: `app.js`, `styles.css`, `index.html`, `paginas.js`, `guias/indice.js` (solo un comentario), `NOTAS.md`, `cambios.md`, `decisiones.md`. No cambia ningún texto de los pasos.
+1. Portada: texto de ayuda antes de las opciones de modo.
+2. «Salir de la guía» pasa a «Salir de la guía (volver a la portada)».
+3. El título de la cabecera se anuncia «El derecho a poder hacerlo solo, regresar a la página de inicio».
+4. «Accesibilidad» avisa de que los cambios se pierden al cerrar la pestaña.
+5. Guías «Próximamente»: recuadro discontinuo, sin enlace.
