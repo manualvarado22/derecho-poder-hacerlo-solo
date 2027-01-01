@@ -32,3 +32,28 @@
 - **«Salir de la guía (volver a la portada)» (v2.9)**: en texto visible, para todas las personas, no solo para lectores.
 - **Guías pendientes (v2.9)**: texto sin enlace, con el mismo borde que «Método pendiente».
 - **Foco al pulsar Shift (v2.9)**: cerrado sin cambios; no ha vuelto a ocurrir.
+
+- **Inicio (v2.10)**: «Te acompañamos paso a paso» es el título principal; «Guías para hacer trámites por tu cuenta» pasa a encabezar la búsqueda. Se quita «Elige un trámite…».
+- **Buscador (v2.10)**: busca al pulsar «Buscar» o Intro, incluye las guías «Próximamente», no mueve el foco y se vacía al volver al inicio.
+- **Cabecera (v2.10)**: se mantiene el botón «Accesibilidad»; no se añaden botones de letra ni contraste por ahora.
+- **Búsqueda vacía (v2.11)**: muestra todos los trámites sin recargar.
+- **Descripción del campo (v2.11)**: la frase del placeholder sustituye a las instrucciones largas como descripción; estas siguen visibles.
+- **Requisitos en una columna (v2.11)**: descartado; se leen correctamente en varias columnas.
+- **Palabras como «de» o «del» (v2.11)**: no se ignoran por ahora.
+- **Mayús+Tab tras refrescar con Orca (v2.11)**: si el intento no funciona, se acepta como limitación.
+
+- **Diseño del PDF (v2.12)**: solo portada y pasos; sin cabecera, pie, textos ni botones nuevos.
+- **«Salir de la guía» (v2.12)**: encima del título; desde el título se llega con Mayús+Tab.
+- **«Anterior» (v2.12)**: sustituye a «Volver», salvo si el texto del paso nombra «Volver» (último paso de vida laboral).
+- **Etiqueta (v2.12)**: «Paso X de Y» y no «Pantalla», para coincidir con los anuncios y los saltos.
+- **Ayuda (v2.12)**: sigue siempre abierta, con el estilo nuevo.
+- **Imágenes (v2.12)**: un solo marcador por paso, no Android y iPhone.
+- **Barra de botones (v2.12)**: deja de ser fija.
+
+- **Resultados de búsqueda (v2.13)**: dentro del recuadro visual, pero fuera del formulario `role="search"`.
+- **Avisos de un paso (v2.13)**: un párrafo si hay uno («Aviso»); lista si hay dos o más («Avisos»).
+- **«Tener en cuenta para este paso» (v2.13)**: incluye «Pulsa/Activa «Continuar»» dentro de la lista.
+
+- **Capturas Android e iPhone (v2.14)**: juntas, solo en la guía de Galicia; excepción a «un marcador por paso» (v2.12).
+- **Ayudas (v2.14)**: subpantallas con ruta propia.
+- **Paneles del trámite (v2.14)**: en los pasos, los de atención van a `avisos` y los informativos a «Ayuda».

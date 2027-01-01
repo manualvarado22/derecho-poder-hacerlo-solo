@@ -7,6 +7,7 @@
 window.GUIAS = window.GUIAS || {};
 window.GUIAS['cita-aeat'] = {
  "titulo": "Pedir cita presencial en la Agencia Tributaria",
+ "icono": "calendario",
  "subtitulo": "Agencia Tributaria · Cita en una oficina para particulares (demostración)",
  "intro": "Te acompañamos para que pidas una cita presencial en una oficina de la Agencia Tributaria. Antes de empezar, comprueba que tienes lo necesario.",
  "oficial": "https://sede.agenciatributaria.gob.es",
@@ -75,7 +76,7 @@ window.GUIAS['cita-aeat'] = {
    "id": "p1",
    "titulo": "Escribe la búsqueda en Google",
    "visual": "Abre tu navegador y escribe «Sede electrónica Agencia Tributaria» en el buscador, círculo 1.",
-   "ciegos": "Abre el navegador. Localiza el campo de búsqueda y escribe «Sede electrónica Agencia Tributaria».",
+   "ciegos": "Abre el navegador.\nLocaliza el campo de búsqueda y escribe «Sede electrónica Agencia Tributaria».",
    "ayuda": "",
    "avisos": [
     "No introduzcas datos personales en el buscador."
@@ -96,7 +97,7 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p3",
    "titulo": "Abre la sede electrónica oficial",
-   "visual": "Comprueba que el resultado corresponde a sede.agenciatributaria.gob.es. Pulsa el resultado oficial, círculo 1.",
+   "visual": "> Comprueba que el resultado corresponde a sede.agenciatributaria.gob.es.\nPulsa el resultado oficial, círculo 1.",
    "ciegos": "Localiza el enlace del dominio sede punto agenciatributaria punto gob punto es y actívalo.",
    "ayuda": "Evita los anuncios y los dominios distintos.",
    "avisos": [],
@@ -126,8 +127,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p6",
    "titulo": "Indica para quién es la cita",
-   "visual": "Si la cita es para ti, pulsa «La cita es para mí», círculo 1. Si es para otra persona, empresa o entidad, pulsa la opción del círculo 2.",
-   "ciegos": "Hay dos botones de opción. Activa «La cita es para mí» o «La cita es para otra persona, empresa o entidad», según corresponda.",
+   "visual": "Si la cita es para ti, pulsa «La cita es para mí», círculo 1.\nSi es para otra persona, empresa o entidad, pulsa la opción del círculo 2.",
+   "ciegos": "> Hay dos botones de opción.\nActiva «La cita es para mí» o «La cita es para otra persona, empresa o entidad», según corresponda.",
    "ayuda": "«La cita es para mí» aparece ya elegida.",
    "avisos": [],
    "variacion": "",
@@ -144,7 +145,7 @@ window.GUIAS['cita-aeat'] = {
    "id": "p7",
    "titulo": "Introduce tus datos de identificación",
    "visual": "Introduce tu NIF o NIE en el campo «NIF», círculo 1, y tu nombre y apellidos en el círculo 2.",
-   "ciegos": "Localiza el campo de edición «NIF» e introduce tu número. Después completa el campo de edición «Nombre y apellidos».",
+   "ciegos": "Localiza el campo de edición «NIF» e introduce tu número.\nDespués completa el campo de edición «Nombre y apellidos».",
    "ayuda": "Los dos datos son obligatorios. Si tienes NIE, escríbelo en el campo «NIF».",
    "avisos": [
     "Escribe los datos solo en la web oficial."
@@ -162,7 +163,7 @@ window.GUIAS['cita-aeat'] = {
    "id": "p8",
    "titulo": "Continúa con la solicitud",
    "visual": "Comprueba tus datos y pulsa «Siguiente», círculo 1.",
-   "ciegos": "Comprueba que tus datos son correctos. Activa el botón «Siguiente» de la web oficial.",
+   "ciegos": "Comprueba que tus datos son correctos.\nActiva el botón «Siguiente» de la web oficial.",
    "ayuda": "Hablamos de una carta de la Agencia Tributaria que lleve un código seguro de verificación (CSV).",
    "avisos": [],
    "variacion": "",
@@ -188,7 +189,7 @@ window.GUIAS['cita-aeat'] = {
    "id": "p21",
    "titulo": "Elige la categoría del servicio",
    "visual": "Pulsa la categoría que corresponda a tu consulta. El círculo 1 señala un ejemplo.",
-   "ciegos": "Hay seis categorías: «Identificación electrónica», «Trámites destacados», «Pagar, aplazar y consultar deudas», «Registro y notificaciones», «Impuestos y Tasas» y «Más gestiones». Activa la que corresponda a tu consulta.",
+   "ciegos": "> Hay seis categorías: «Identificación electrónica», «Trámites destacados», «Pagar, aplazar y consultar deudas», «Registro y notificaciones», «Impuestos y Tasas» y «Más gestiones».\nActiva la que corresponda a tu consulta.",
    "ayuda": "Al activar una categoría, aparecen sus servicios.",
    "avisos": [],
    "variacion": "Esta pantalla puede cambiar según el servicio, la provincia o las citas disponibles."
@@ -207,8 +208,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p23",
    "titulo": "Comprueba el servicio y continúa",
-   "visual": "Comprueba el servicio en «Cita pendiente de confirmar», círculo 1. Pulsa «Siguiente», círculo 2.",
-   "ciegos": "Localiza el resumen «Cita pendiente de confirmar» y comprueba el servicio. Activa el botón «Siguiente» de la web oficial.",
+   "visual": "Comprueba el servicio en «Cita pendiente de confirmar», círculo 1.\nPulsa «Siguiente», círculo 2.",
+   "ciegos": "Localiza el resumen «Cita pendiente de confirmar» y comprueba el servicio.\nActiva el botón «Siguiente» de la web oficial.",
    "ayuda": "Si el servicio no es correcto, elige otro antes de continuar.",
    "avisos": [],
    "variacion": ""
@@ -217,8 +218,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p24",
    "titulo": "Indica dónde quieres ir",
-   "visual": "Se abre la ventana «Dónde ir». Abre «Provincia o código postal», círculo 1, y elige tu provincia, como la del círculo 2. También puedes escribir tu código postal.",
-   "ciegos": "Se abre la ventana «Dónde ir». En «Provincia o código postal», selecciona tu provincia en el desplegable o escribe un código postal de cinco cifras.",
+   "visual": "> Se abre la ventana «Dónde ir».\nAbre «Provincia o código postal», círculo 1, y elige tu provincia, como la del círculo 2. También puedes escribir tu código postal.",
+   "ciegos": "> Se abre la ventana «Dónde ir».\nEn «Provincia o código postal», selecciona tu provincia en el desplegable o escribe un código postal de cinco cifras.",
    "ayuda": "Elige un lugar al que puedas acudir.",
    "avisos": [],
    "variacion": "Esta pantalla puede cambiar según el servicio, la provincia o las citas disponibles."
@@ -228,7 +229,7 @@ window.GUIAS['cita-aeat'] = {
    "id": "p25",
    "titulo": "Acepta la provincia",
    "visual": "Comprueba la provincia o el código postal y pulsa «Aceptar», círculo 1.",
-   "ciegos": "Comprueba la provincia o el código postal. Activa el botón «Aceptar» de la ventana «Dónde ir».",
+   "ciegos": "Comprueba la provincia o el código postal.\nActiva el botón «Aceptar» de la ventana «Dónde ir».",
    "ayuda": "Al aceptar, la ventana se cierra y aparecen las citas sugeridas.",
    "avisos": [],
    "variacion": ""
@@ -237,8 +238,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p26",
    "titulo": "Localiza una cita presencial",
-   "visual": "Busca una opción con nombre y dirección de una oficina, como la del círculo 1. Pulsa «Ver más», círculo 2, si quieres ver otras.",
-   "ciegos": "En «Citas sugeridas», localiza una cita que indique el nombre y la dirección de una oficina. Activa «Ver más» si quieres consultar otras.",
+   "visual": "Busca una opción con nombre y dirección de una oficina, como la del círculo 1.\nPulsa «Ver más», círculo 2, si quieres ver otras.",
+   "ciegos": "En «Citas sugeridas», localiza una cita que indique el nombre y la dirección de una oficina.\nActiva «Ver más» si quieres consultar otras.",
    "ayuda": "Las citas de atención inmediata y telefónicas no son en una oficina. Todavía no actives «Seleccionar».",
    "avisos": [],
    "variacion": "Esta pantalla puede cambiar según el servicio, la provincia o las citas disponibles.",
@@ -253,8 +254,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p34",
    "titulo": "Abre los días y las horas de la oficina",
-   "visual": "Comprueba el nombre y la dirección de la oficina, círculo 1. Pulsa el día y la hora que aparecen junto a ella, como en el círculo 2.",
-   "ciegos": "Comprueba el nombre y la dirección de la oficina. Después activa el desplegable que muestra un día y una hora, por ejemplo «Mañana 09:00 a 09:30».",
+   "visual": "Comprueba el nombre y la dirección de la oficina, círculo 1.\nPulsa el día y la hora que aparecen junto a ella, como en el círculo 2.",
+   "ciegos": "Comprueba el nombre y la dirección de la oficina.\nDespués activa el desplegable que muestra un día y una hora, por ejemplo «Mañana 09:00 a 09:30».",
    "ayuda": "El desplegable no se llama «Fecha y hora»: muestra la primera cita libre. Los días y las horas dependen de la disponibilidad.",
    "avisos": [],
    "variacion": "Esta pantalla puede cambiar según el servicio, la provincia o las citas disponibles."
@@ -263,8 +264,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p35",
    "titulo": "Elige el día y la hora",
-   "visual": "Se abre una lista de días con sus horas. Busca el día que te convenga, círculo 1, y pulsa una de sus horas, círculo 2.",
-   "ciegos": "Se abre una ventana con los días y las horas disponibles. Localiza el día que te convenga y activa una de sus horas.",
+   "visual": "> Se abre una lista de días con sus horas.\nBusca el día que te convenga, círculo 1, y pulsa una de sus horas, círculo 2.",
+   "ciegos": "> Se abre una ventana con los días y las horas disponibles.\nLocaliza el día que te convenga y activa una de sus horas.",
    "ayuda": "Los días y las horas dependen de las citas disponibles.",
    "avisos": [],
    "variacion": "Esta pantalla puede cambiar según el servicio, la provincia o las citas disponibles."
@@ -283,8 +284,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p37",
    "titulo": "Comprueba la cita seleccionada",
-   "visual": "Comprueba que el botón ahora dice «Seleccionado», círculo 1. Revisa «Cita pendiente de confirmar», círculo 2.",
-   "ciegos": "Comprueba que el botón ahora se llama «Seleccionado». Después revisa el resumen «Cita pendiente de confirmar».",
+   "visual": "Comprueba que el botón ahora dice «Seleccionado», círculo 1.\nRevisa «Cita pendiente de confirmar», círculo 2.",
+   "ciegos": "Comprueba que el botón ahora se llama «Seleccionado».\nDespués revisa el resumen «Cita pendiente de confirmar».",
    "ayuda": "El resumen debe mostrar el servicio, la oficina, el día y la hora que has elegido. La cita sigue sin reservarse.",
    "avisos": [],
    "variacion": ""
@@ -303,8 +304,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p39",
    "titulo": "Introduce tu teléfono",
-   "visual": "Comprueba o cambia el «Prefijo telefónico», círculo 1. Escribe tu número en «Teclee teléfono», círculo 2.",
-   "ciegos": "En el apartado «Teléfono», comprueba o cambia el desplegable «Prefijo telefónico». Después completa el campo de edición «Teclee teléfono».",
+   "visual": "Comprueba o cambia el «Prefijo telefónico», círculo 1.\nEscribe tu número en «Teclee teléfono», círculo 2.",
+   "ciegos": "En el apartado «Teléfono», comprueba o cambia el desplegable «Prefijo telefónico».\nDespués completa el campo de edición «Teclee teléfono».",
    "ayuda": "El teléfono es obligatorio. Se admiten números extranjeros.",
    "avisos": [
     "Escribe los datos solo en la web oficial."
@@ -315,8 +316,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p40",
    "titulo": "Confirma tu teléfono",
-   "visual": "En el segundo «Prefijo telefónico», círculo 1, elige el mismo prefijo. Repite tu número en «Confirme teléfono», círculo 2.",
-   "ciegos": "Localiza el segundo desplegable «Prefijo telefónico» y elige el mismo prefijo. Repite tu número en el campo de edición «Confirme teléfono».",
+   "visual": "En el segundo «Prefijo telefónico», círculo 1, elige el mismo prefijo.\nRepite tu número en «Confirme teléfono», círculo 2.",
+   "ciegos": "Localiza el segundo desplegable «Prefijo telefónico» y elige el mismo prefijo.\nRepite tu número en el campo de edición «Confirme teléfono».",
    "ayuda": "Los dos números deben ser iguales.",
    "avisos": [
     "Escribe los datos solo en la web oficial."
@@ -327,8 +328,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p41",
    "titulo": "Introduce y confirma tu correo",
-   "visual": "Escribe tu correo en «Teclee correo», círculo 1. Repítelo en «Confirme correo», círculo 2.",
-   "ciegos": "En el apartado «Correo electrónico», completa el campo de edición «Teclee correo». Repite la misma dirección en «Confirme correo».",
+   "visual": "Escribe tu correo en «Teclee correo», círculo 1.\nRepítelo en «Confirme correo», círculo 2.",
+   "ciegos": "En el apartado «Correo electrónico», completa el campo de edición «Teclee correo».\nRepite la misma dirección en «Confirme correo».",
    "ayuda": "El correo es opcional.",
    "avisos": [
     "Si no escribes un correo, no recibirás los datos de la cita y la web avisa de que no podrás gestionarla después.",
@@ -353,8 +354,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p43",
    "titulo": "Revisa los datos de la cita antes de confirmar",
-   "visual": "Comprueba el titular y el servicio, círculo 1. Revisa la oficina, la fecha y la hora, círculo 2.",
-   "ciegos": "En el resumen «Cita pendiente de confirmar», comprueba el titular y el servicio. Después revisa la oficina, la fecha y la hora.",
+   "visual": "Comprueba el titular y el servicio, círculo 1.\nRevisa la oficina, la fecha y la hora, círculo 2.",
+   "ciegos": "En el resumen «Cita pendiente de confirmar», comprueba el titular y el servicio.\nDespués revisa la oficina, la fecha y la hora.",
    "ayuda": "Si hay un error, usa el botón «Atrás» de la web oficial y corrígelo.",
    "avisos": [],
    "variacion": ""
@@ -363,8 +364,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p44",
    "titulo": "Confirma tu solicitud",
-   "visual": "Comprueba tus datos de contacto. Si quieres reservar la cita, pulsa «Confirmar», círculo 1.",
-   "ciegos": "Revisa tus datos de contacto. Si quieres reservar la cita, activa el botón «Confirmar» de la web oficial.",
+   "visual": "> Comprueba tus datos de contacto.\nSi quieres reservar la cita, pulsa «Confirmar», círculo 1.",
+   "ciegos": "Revisa tus datos de contacto.\nSi quieres reservar la cita, activa el botón «Confirmar» de la web oficial.",
    "ayuda": "Espera el mensaje de confirmación. No repitas la solicitud.",
    "avisos": [],
    "variacion": ""
@@ -374,7 +375,7 @@ window.GUIAS['cita-aeat'] = {
    "id": "p45",
    "titulo": "Comprueba que la cita está confirmada",
    "visual": "Comprueba que aparece «Su cita ha sido confirmada», círculo 1, y que en «Tipo de cita», círculo 2, pone «Presencial».",
-   "ciegos": "Localiza el mensaje «Su cita ha sido confirmada». Después, en «Resumen de la cita solicitada», comprueba que «Tipo de cita» indica «Presencial».",
+   "ciegos": "Localiza el mensaje «Su cita ha sido confirmada».\nDespués, en «Resumen de la cita solicitada», comprueba que «Tipo de cita» indica «Presencial».",
    "ayuda": "Si no aparece este mensaje, no des la cita por reservada. Compruébalo antes de volver a solicitarla.",
    "avisos": [],
    "variacion": ""
@@ -383,8 +384,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p46",
    "titulo": "Comprueba la fecha, la hora y el lugar",
-   "visual": "Revisa «Fecha y hora de la cita», círculo 1. Comprueba «Lugar de la cita», círculo 2.",
-   "ciegos": "Localiza «Fecha y hora de la cita» y revisa los datos. Después comprueba «Lugar de la cita».",
+   "visual": "Revisa «Fecha y hora de la cita», círculo 1.\nComprueba «Lugar de la cita», círculo 2.",
+   "ciegos": "Localiza «Fecha y hora de la cita» y revisa los datos.\nDespués comprueba «Lugar de la cita».",
    "ayuda": "Asegúrate de que puedes acudir.",
    "avisos": [],
    "variacion": ""
@@ -413,8 +414,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p49",
    "titulo": "Consulta qué documentos debes llevar",
-   "visual": "Lee «No olvide llevar a la cita los siguientes documentos», círculo 1. Si acudes en nombre de otra persona, abre «Modelos de representación», círculo 2.",
-   "ciegos": "Localiza «No olvide llevar a la cita los siguientes documentos» y lee la lista. Si acudes en nombre de otra persona, activa el enlace «Modelos de representación».",
+   "visual": "Lee «No olvide llevar a la cita los siguientes documentos», círculo 1.\nSi acudes en nombre de otra persona, abre «Modelos de representación», círculo 2.",
+   "ciegos": "Localiza «No olvide llevar a la cita los siguientes documentos» y lee la lista.\nSi acudes en nombre de otra persona, activa el enlace «Modelos de representación».",
    "ayuda": "Los documentos dependen del servicio. Para actuar en nombre de otra persona hay que llevar el modelo de representación relleno.",
    "avisos": [],
    "variacion": "Esta pantalla puede cambiar según el servicio, la provincia o las citas disponibles."
@@ -423,8 +424,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p50",
    "titulo": "Recuerda cómo anular o modificar la cita",
-   "visual": "Fíjate en el enlace «Anulación o modificación de cita», círculo 1. No lo pulses si quieres mantener la cita.",
-   "ciegos": "Al final del resumen está el enlace «Anulación o modificación de cita». No lo actives si quieres mantener la cita.",
+   "visual": "Fíjate en el enlace «Anulación o modificación de cita», círculo 1.\nNo lo pulses si quieres mantener la cita.",
+   "ciegos": "Al final del resumen está el enlace «Anulación o modificación de cita».\nNo lo actives si quieres mantener la cita.",
    "ayuda": "Antes de cerrar la página, apunta la oficina, la fecha y la hora.",
    "avisos": [],
    "variacion": "",
@@ -440,8 +441,8 @@ window.GUIAS['cita-aeat'] = {
   {
    "id": "p51",
    "titulo": "Busca el correo de confirmación",
-   "visual": "Abre tu correo electrónico. Busca el mensaje de la Agencia Tributaria, círculo 1.",
-   "ciegos": "Abre tu aplicación de correo. Localiza el mensaje de la Agencia Tributaria con los datos de tu cita.",
+   "visual": "> Abre tu correo electrónico.\nBusca el mensaje de la Agencia Tributaria, círculo 1.",
+   "ciegos": "Abre tu aplicación de correo.\nLocaliza el mensaje de la Agencia Tributaria con los datos de tu cita.",
    "ayuda": "Si no llega, mira en el correo no deseado.",
    "avisos": [],
    "variacion": ""

@@ -72,3 +72,30 @@ Archivos: `app.js`, `styles.css`, `index.html`, `paginas.js`, `guias/indice.js` 
 3. El título de la cabecera se anuncia «El derecho a poder hacerlo solo, regresar a la página de inicio».
 4. «Accesibilidad» avisa de que los cambios se pierden al cerrar la pestaña.
 5. Guías «Próximamente»: recuadro discontinuo, sin enlace.
+
+## v2.10
+- Inicio con sección de bienvenida e ilustración, buscador de trámites y aviso.
+- Texto de «no somos un organismo oficial» bajo el menú inferior.
+
+## v2.11
+- Buscador: placeholder, descripción del campo con la misma frase y lupa en «Buscar».
+- Buscar con el campo vacío muestra todos los trámites (se quita el mensaje de error).
+- Primera carga: el título se enfoca al terminar de cargar (intento de arreglo de Mayús+Tab con Orca).
+
+## v2.12
+- Portada: icono junto al título, requisitos en una tarjeta, avisos con borde e icono grande, modos lado a lado y «Empezar» centrado.
+- Pasos: «Salir de la guía» y «Guía · Paso X de Y» arriba (sustituyen al recuadro azul y la barra de progreso), imagen centrada e instrucciones numeradas.
+- «Anterior» y «Continuar» con flechas y sin fijar. Se quita el cálculo de altura de la barra.
+- Pantalla final con el mismo estilo, sin cambiar sus textos.
+- Textos de los pasos divididos en bloques sin cambiar palabras (comprobado por comparación).
+- Probado en Chromium a 1000 y 320 px: sin errores de JavaScript ni desplazamiento horizontal. No probado con lectores de pantalla.
+
+## v2.13
+- Inicio: aviso encima de la búsqueda; recuento y trámites dentro del recuadro de búsqueda.
+- Pasos: avisos reunidos en un recuadro con el título «Aviso» o «Avisos».
+- Vida laboral, paso 1: «Tener en cuenta para este paso», en forma de lista. Los textos no cambian.
+- Notas: retirada la pregunta sobre `aria-label`.
+
+## v2.14
+- Nueva guía «Renovar mi demanda de empleo en Galicia», con ayudas y capturas de Android e iPhone.
+- Archivos: `bloques.js`, `guias/renovar-demanda-galicia.js`, `img/renovar-demanda-galicia/` (nuevos); `app.js`, `styles.css`, `index.html`, `guias/indice.js`, `NOTAS.md`, `decisiones.md`.

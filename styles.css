@@ -2,11 +2,11 @@
    solo aparecen allí.
    
    Colores (variables reutilizables con var(--nombre)). */
-:root{--head:#1d3858;--navy:#1d3858;--teal:#08676c;--bg:#f4f6f7;--card:#fff;--ink:#172e42;--muted:#465564;--sobre:#fff;--dark:#0e1b2b;--line:#6f7d89;--warn-bg:#fff4d8;--warn-bar:#805000;--info-bg:#e3f0f1;--pista:#d5dde4;--accent:#b84a00;--focus:#ffb000;--anillo:#1d3858;--ancho:52.75rem}
+:root{--head:#1d3858;--navy:#1d3858;--teal:#08676c;--bg:#f4f6f7;--card:#fff;--ink:#172e42;--muted:#465564;--sobre:#fff;--dark:#0e1b2b;--line:#6f7d89;--warn-bg:#fff4d8;--warn-bar:#805000;--info-bg:#e3f0f1;--pista:#d5dde4;--num:#a81c26;--focus:#ffb000;--anillo:#1d3858;--ancho:52.75rem}
 /* Contraste elegido en «Accesibilidad» (opciones.js pone la clase en <html>). Solo cambian
    las variables: por eso las reglas de abajo no deben llevar colores escritos a mano. */
-html.contraste-alto{--head:#0b1f3a;--navy:#0b1f3a;--teal:#003f46;--bg:#fff;--ink:#000;--muted:#1f2937;--line:#1f2937;--info-bg:#fff;--warn-bg:#fff;--warn-bar:#5c3600;--pista:#fff}
-html.contraste-oscuro{color-scheme:dark;--head:#0e1b2b;--navy:#fff;--teal:#8fe3ea;--bg:#000;--card:#000;--ink:#fff;--muted:#e2e8f0;--sobre:#000;--line:#cbd5e1;--info-bg:#0b2226;--warn-bg:#241a00;--warn-bar:#ffd166;--pista:#000;--anillo:#fff}
+html.contraste-alto{--head:#0b1f3a;--navy:#0b1f3a;--teal:#003f46;--bg:#fff;--ink:#000;--muted:#1f2937;--line:#1f2937;--info-bg:#fff;--warn-bg:#fff;--warn-bar:#5c3600;--pista:#fff;--num:#7a0010}
+html.contraste-oscuro{color-scheme:dark;--head:#0e1b2b;--navy:#fff;--teal:#8fe3ea;--bg:#000;--card:#000;--ink:#fff;--muted:#e2e8f0;--sobre:#000;--line:#cbd5e1;--info-bg:#0b2226;--warn-bg:#241a00;--warn-bar:#ffd166;--pista:#000;--anillo:#fff;--num:#ffb3b8}
 /* Lo mismo que «alto, con fondo claro» si el sistema ya pide más contraste. */
 @media (prefers-contrast:more){:root{--head:#0b1f3a;--navy:#0b1f3a;--teal:#003f46;--bg:#fff;--ink:#000;--muted:#1f2937;--line:#1f2937;--info-bg:#fff;--warn-bg:#fff;--warn-bar:#5c3600;--pista:#fff}}
 /* Base. rem respeta el tamaño de letra elegido por la persona. */
@@ -41,61 +41,61 @@ h2{color:var(--navy);font-size:2rem;line-height:1.25;margin:1.25rem 0 .5rem}
 h3{color:var(--navy);font-size:1.5rem;line-height:1.25;margin:1.5rem 0 .5rem}
 .sub{color:var(--muted);margin:0 0 1rem}
 /* Botones (y enlaces con aspecto de botón). Altura mínima para pulsarlos con facilidad. */
-.btn{display:flex;align-items:center;justify-content:center;min-height:3.25rem;padding:.5rem 1.25rem;border:2px solid var(--teal);border-radius:12px;background:var(--card);color:var(--teal);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;width:100%}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:.5rem 1.25rem;border:2px solid var(--teal);border-radius:12px;background:var(--card);color:var(--teal);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;width:100%}
 .btn.primary{background:var(--teal);color:var(--sobre)}
 .btn:hover{filter:brightness(.95)}
 /* Fila de dos botones; en pantallas estrechas pasan a dos líneas. */
 .row{display:flex;gap:.75rem;flex-wrap:wrap;margin:.75rem 0}
 .row .btn{flex:1 1 220px}
-/* «Estás en la guía…», arriba de cada paso. */
-.banner{background:var(--head);color:#fff;border-radius:12px;padding:.6rem 1rem}
-.banner small{display:block;font-size:.9rem}
-.banner strong{font-size:1.05rem}
-/* Cajas de introducción (.note) y de aviso (.warn). */
-.note{border-left:5px solid var(--teal);background:var(--info-bg);padding:1rem 1.5rem 1rem 1.0625rem;border-radius:0 12px 12px 0;margin:1rem 0}
-.warn{border-left:5px solid var(--warn-bar);background:var(--warn-bg);padding:1rem 1.5rem 1rem 1.0625rem;border-radius:0 12px 12px 0;margin:1rem 0}
+/* Cajas de introducción (.note) y de aviso (.warn): borde completo y esquinas redondeadas. */
+.note,.warn,.help,.cond{border:2px solid var(--teal);background:var(--info-bg);border-radius:12px;padding:.75rem 1.25rem;margin:1rem 0}
+.note{border-color:transparent}
+.warn{border-color:var(--warn-bar);background:var(--warn-bg)}
 .warn p,.note p{margin:.4rem 0}
-/* Cabecera de un aviso: icono y título en la misma línea. */
-.cab{display:flex;align-items:center;gap:.5rem}
-.cab .ico{color:var(--warn-bar)}
-.cab h3,.warn h3{margin:0;font-size:1.2rem}
+.warn h3{margin:0;font-size:1.2rem}
+/* Avisos de un paso: título más grande que en otros avisos, del tamaño de «Ayuda». */
+.aviso-paso h3{font-size:1.5rem}
+/* Listas dentro de los avisos del paso y de «Tener en cuenta». */
+.aviso-paso ul,.help ul{margin:.4rem 0;padding-left:1.25rem}
+.aviso-paso li+li,.help li+li{margin-top:.4rem}
+/* Aviso de la portada: icono grande a la izquierda. */
+.con-icono{display:flex;align-items:center;gap:1rem}
+.con-icono .ico{width:2.5rem;height:2.5rem;color:var(--warn-bar)}
+/* Portada: icono grande junto al título. */
+.titulo-portada{display:flex;align-items:center;gap:1rem;margin-top:.5rem}
+.titulo-portada>.ico{width:4rem;height:4rem;padding:.75rem;border-radius:12px;background:var(--teal);color:var(--sobre)}
+.titulo-portada h2{margin:0}
+.titulo-portada .sub{margin:.25rem 0 0;font-weight:700;color:var(--ink)}
 /* Portada: dirección oficial, lista de requisitos y nota final. */
 .url{color:var(--muted);font-size:.95rem;margin:.25rem 0 .75rem}
-.needs{list-style:none;padding:0;margin:.5rem 0}
-.needs li{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.75rem 1rem;margin:.5rem 0}
-/* Requisitos de la portada en tarjetas; dos columnas si hay ancho. */
-.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:.75rem}
-.needs.tarjetas li{display:flex;align-items:center;gap:1rem;margin:0}
-.tarjetas .ico{width:3.5rem;height:3.5rem;padding:.6875rem;border-radius:10px;background:var(--info-bg);color:var(--teal)}
+/* Requisitos: una sola tarjeta con filas separadas por líneas. */
+.needs{list-style:none;padding:0 1rem;margin:.5rem 0;background:var(--card);border:2px solid var(--teal);border-radius:12px}
+.needs li{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.needs li+li{border-top:2px solid var(--line)}
+.needs .ico{width:2.25rem;height:2.25rem;color:var(--teal)}
 .foot{color:var(--muted);font-size:.95rem;margin-top:2rem}
-/* Barra de progreso (decorativa; oculta al lector). */
-.progress{height:12px;border:2px solid var(--line);border-radius:8px;background:var(--pista);overflow:hidden;margin:.25rem 0 0}
-.progress span{display:block;height:100%;background:var(--teal)}
-/* Paso: imagen de ejemplo y texto en dos columnas. */
-.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);border:2px solid var(--line);border-radius:16px;overflow:hidden;margin:1rem 0}
-.demo figure{margin:0;background:#eef3f8;padding:.75rem}
-.demo figcaption{background:#fff0c2;color:#4d3b00;font-weight:700;text-align:center;font-size:.95rem;padding:.35rem;margin:-.75rem -.75rem .75rem}
-/* .phone y .dot: maqueta antigua de móvil; app.js ya no las usa. */
-.phone{position:relative;min-height:380px;border:10px solid #27323d;border-radius:28px;background:#fff}
-.dot{position:absolute;left:8px;top:45%;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center}
-/* Una sola columna (modo lector o paso sin imagen) y panel con el texto del paso. */
-.demo.solo{grid-template-columns:minmax(0,1fr)}
-.panel{background:var(--dark);color:#fff;padding:1rem 1.25rem}
-.panel p{margin:0 0 .75rem}
-/* Cajas «Ayuda» y «Mi pantalla es diferente». [hidden] las oculta también al lector. */
-.help{background:var(--warn-bg);border-left:6px solid var(--warn-bar);padding:.75rem 1rem;margin:.75rem 0}
+/* Paso: fila superior con el enlace para salir y la etiqueta de guía y paso. */
+.paso-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem}
+.pastilla{margin:0;padding:.4rem .9rem;border-radius:10px;background:var(--info-bg);color:var(--teal);font-weight:700;font-size:1rem}
+/* Imagen de ejemplo centrada, con su pie debajo. */
+.ejemplo{margin:1rem auto;max-width:20rem}
+.ejemplo figcaption{color:var(--muted);text-align:center;font-size:.95rem;margin-top:.5rem}
+/* Instrucciones numeradas. */
+.instrucciones{list-style:none;padding:0;margin:1rem 0;display:grid;gap:.75rem}
+.instrucciones li{display:flex;align-items:flex-start;gap:1rem;padding:1rem;border-radius:12px;background:var(--info-bg);border:2px solid transparent}
+.num{flex:none;display:grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--num);color:var(--sobre);font-weight:700}
+.instrucciones strong,.detalle{display:block}
+/* «Ayuda» (siempre abierta) y «Mi pantalla es diferente». [hidden] las oculta también al lector. */
 .help[hidden]{display:none}
-/* Modo visual: «Volver» y «Continuar» fijos al fondo. */
-.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:2px solid var(--line);padding:.75rem 1rem}
-.bar div{max-width:var(--ancho);margin:0 auto;display:flex;flex-wrap:wrap;gap:.75rem}
+/* «Anterior» y «Continuar»: al final del contenido, sin fijar, para que no tapen nada. */
+.bar{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.25rem}
 .bar .btn{flex:1 1 9rem}
 /* Modo lector: botones uno debajo de otro y barra dentro del contenido (no fija).
    flex:none evita que en columna la base de 220px se convierta en altura. */
 .row.apilada{flex-direction:column}
 .row.apilada .btn{flex:none}
 .row.apilada .help{margin:0}
-.bar.en-flujo{position:static;margin-top:1rem;padding:.75rem 0 0;background:none}
-.bar.en-flujo div{flex-direction:column}
+.bar.en-flujo{flex-direction:column}
 .bar.en-flujo .btn{flex:none}
 /* Enlaces «Volver al inicio», «Salir de la guía», etc. */
 .back{display:inline-flex;align-items:center;gap:.25rem;min-height:3rem;color:var(--teal);font-weight:700}
@@ -110,24 +110,23 @@ h3{color:var(--navy);font-size:1.5rem;line-height:1.25;margin:1.5rem 0 .5rem}
 .site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.5rem}
 .site-footer a{display:inline-flex;align-items:center;min-height:3rem;color:var(--teal);font-weight:700}
 .site-footer a[aria-current]{color:var(--ink);text-decoration:none;border-bottom:4px solid var(--teal)}
-/* Deja sitio para que la barra fija no tape el foco ni el pie (--bar-h lo mide app.js). */
-html.pasos{scroll-padding-bottom:calc(var(--bar-h,6rem) + 1rem)}
-body.pasos .site-footer{padding-bottom:calc(var(--bar-h,6rem) + 1rem)}
 /* Adaptaciones: pantallas bajas o zoom alto, pantallas estrechas y menos animación. */
-@media (max-height:400px){.bar{position:static}}
-@media (max-width:700px){.demo{grid-template-columns:1fr}.site-header h1{font-size:1.4rem}}
+@media (max-width:700px){.site-header h1{font-size:1.4rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* Imagen real (.shot) o marcador (.ph) de un paso. */
 .shot{display:block;max-width:100%;height:auto;border-radius:16px}
 .ph{min-height:380px;border:10px solid #27323d;border-radius:28px;background:#fff;display:grid;place-items:center;text-align:center;padding:1rem;color:#465564;font-weight:700;background-image:repeating-linear-gradient(45deg,#fff 0 14px,#eef3f8 14px 28px)}
-/* «Este paso solo aparece a veces» y recuadro de alternativas (.alt). */
-.cond{background:var(--info-bg);border-left:6px solid var(--teal);padding:.5rem 1rem;border-radius:0 12px 12px 0;margin:.75rem 0}
+/* Recuadro de alternativas (.alt). El de «Este paso solo aparece a veces» es .cond (arriba). */
 .alt{border:2px solid var(--teal);background:var(--info-bg);border-radius:12px;padding:.75rem 1rem;margin:1rem 0}
 .alt strong{display:block;margin-bottom:.5rem;color:var(--navy)}
 /* Portada: selector de modo. */
 .modo{border:2px solid var(--line);border-radius:12px;padding:.5rem 1rem 1rem;margin:1rem 0;background:var(--card)}
 .modo legend{font-weight:700;color:var(--navy);padding:0 .4rem;font-size:1.2rem}
+/* Los dos modos lado a lado si hay ancho. «Empezar», centrado. */
+.modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:.75rem;margin-top:.5rem}
+.modos .opt{margin-top:0}
+.empezar{max-width:18rem;margin:1rem auto}
 .opt{display:flex;gap:.75rem;align-items:flex-start;min-height:3.25rem;padding:.6rem;margin-top:.5rem;border:2px solid var(--line);border-radius:12px;cursor:pointer}
 .opt input{width:1.6rem;height:1.6rem;margin-top:.2rem;accent-color:var(--teal);flex:none}
 .opt strong{display:block;color:var(--ink)}
@@ -153,12 +152,35 @@ body.pasos .site-footer{padding-bottom:calc(var(--bar-h,6rem) + 1rem)}
 /* Texto «Muy grande» o «Máximo»: se apila lo que no cabe en una línea y la barra deja de
    estar fija, para que no ocupe media pantalla. */
 html.texto-grande .site-header .ico{display:none}
-html.texto-grande .needs.tarjetas li,html.texto-grande .cab,html.texto-grande .opt{flex-direction:column;align-items:flex-start;gap:.25rem}
-html.texto-grande .tarjetas .ico{width:2rem;height:2rem;padding:.25rem}
-html.texto-grande .bar{position:static}
+html.texto-grande .needs li,html.texto-grande .con-icono,html.texto-grande .titulo-portada,html.texto-grande .instrucciones li,html.texto-grande .opt{flex-direction:column;align-items:flex-start;gap:.25rem}
+html.texto-grande .titulo-portada>.ico{width:3rem;height:3rem;padding:.5rem}
 /* Alto contraste de Windows: bordes en lo que solo se distinguía por el fondo. */
-@media (forced-colors:active){.note,.warn,.help,.cond,.banner,.panel{border:2px solid CanvasText}.btn.primary,.opt:has(input:checked){border-width:4px}}
+@media (forced-colors:active){.note,.warn,.help,.cond,.instrucciones li,.pastilla,.num{border:2px solid CanvasText}.btn.primary,.opt:has(input:checked){border-width:4px}}
 /* Con la letra ampliada: títulos algo menores y menos márgenes, para no cortar palabras. */
-html.texto-grande main,html.texto-grande .note,html.texto-grande .warn,html.texto-grande .cond{padding-left:.5rem;padding-right:.5rem}
+html.texto-grande main,html.texto-grande .note,html.texto-grande .warn,html.texto-grande .cond,html.texto-grande .buscador{padding-left:.5rem;padding-right:.5rem}
 html.texto-grande h2{font-size:1.5rem;hyphens:auto}
 html.texto-grande h3{font-size:1.25rem}
+
+/* Inicio: texto e ilustración en dos columnas; una sola si no hay ancho. */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;align-items:center}
+.hero img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:12px}
+/* Buscador de trámites: el recuadro incluye el formulario, el recuento y la lista. */
+.buscador{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:0 1rem 1rem;margin:1rem 0}
+.buscador label{display:block;font-weight:700;color:var(--navy);margin-bottom:.35rem}
+.buscador input{width:100%;min-height:3.25rem;padding:.5rem .75rem;margin-bottom:.75rem;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px}
+/* Texto de ejemplo legible en los tres contrastes (opacity:1 porque Firefox lo aclara). */
+.buscador input::placeholder{color:var(--muted);opacity:1}
+/* Separación entre la lupa y «Buscar». */
+.buscador .btn{gap:.5rem}
+#resultado{font-weight:700}
+.guides[hidden]{display:none}
+/* El margen inferior lo pone ya el recuadro. */
+.buscador .guides{margin-bottom:0}
+
+/* Guías por bloques: capturas de Android e iPhone (se apilan si no caben), tiendas y botones de ayuda. */
+.moviles{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1rem;margin:1rem 0}
+.moviles figure{flex:1 1 14rem;max-width:18rem;margin:0;text-align:center}
+.moviles img,.ejemplo img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:12px}
+.tiendas{list-style:none;padding:0;display:grid;gap:1rem}
+.tiendas img{display:block;width:10rem;max-width:100%;height:auto;margin:0 auto .75rem}
+.botones{display:grid;gap:.75rem;margin:1rem 0}

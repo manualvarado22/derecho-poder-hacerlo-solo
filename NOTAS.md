@@ -35,6 +35,8 @@ Rutas: `#inicio`, `#clave-registro` (portada), `#clave-registro/paso-N`, `#clave
 ## Modelo de datos de una guía
 Objeto en `window.GUIAS[id]` con: `titulo`, `subtitulo`, `intro`, `oficial` (URL oficial), `alternativas` (ruta de la página de alternativas), `requisitos[]` (`{icono, texto}`), `avisos[]` (`{icono, titulo, texto[]}`), `nota` y `pasos[]`.
 
+Campo `icono` (v2.12): icono grande junto al título de la portada.
+
 Campos opcionales de la guía (v2.5): `volver` (`{href, texto}`, enlace de la portada) y `extra[]` (párrafos bajo los requisitos). `alternativas` y `nota` son opcionales.
 
 Iconos (v2.7): se dibujan en `app.js` (`ICONOS`) y se piden por nombre: `volver`, `dni`, `movil`, `correo`, `luz`, `info`, `camara`, `reloj`, `ojo`, `cascos`, `dispositivo`, `carta`, `aviso`, `calendario`. Son decorativos (ocultos al lector).
@@ -44,8 +46,10 @@ Cada paso:
 - `id` (`p1`…`p24`), `titulo`.
 - `visual`: texto del modo visual (habla de círculos y botones).
 - `ciegos`: texto del modo lector de pantalla (sin círculos, con «activa», «campo de edición»…).
+- Formato de `visual` y `ciegos` (v2.12): cada `\n` separa bloques. Con `> ` delante es un párrafo suelto; sin él, una instrucción numerada (la primera frase sale en negrita). En modo visual, si la instrucción cita un «círculo N», su número es N.
 - `ayuda`: explicación de términos; siempre abierta.
-- `avisos[]`: avisos de seguridad; se ven siempre.
+- `avisos[]`: avisos de seguridad; se ven siempre, en un solo recuadro (v2.13: «Aviso» con un párrafo, o «Avisos» con una lista si hay dos o más).
+- `tenerEnCuenta` (v2.13, true): las líneas de `visual` y `ciegos` se muestran como lista en el recuadro «Tener en cuenta para este paso», sin números. Hoy solo lo usa el paso 1 de vida laboral.
 - `variacion`: frases tipo «puede variar según la versión»; salen en «Mi pantalla es diferente».
 - `alt`, y `imagen` (opcional: si existe se muestra la imagen en lugar del marcador).
 - `alternativa` (true): muestra el recuadro «Otras formas de registrarte en Cl@ve» (pasos 1, 3, 7, 11, 12, 16, 19, 20, 21, 22).
@@ -72,8 +76,14 @@ Cada método es una guía independiente. El índice enlaza a una página de sele
 2. Añadir `{ id, titulo, desc }` en `guias/indice.js`.
 3. Si tiene alternativas sin cámara, crear su página en `paginas.js` y poner su ruta en `alternativas`.
 ## Bugs conocidos, problemas por solucionar y cambios por realizar
-- Cuando la pantalla de inicio carga, el foco está en el <h2> “Guías para hacer trámites por tu cuenta”. Al presionar `shift + tab`, el foco sale de la página a las opciones del navegador. Debo continuar presionando `tab` hasta regresar el foco al sitio. Quiero que el foco vaya a “Accesibilidad” y luego al link del título de la barra de navegación al usar `shift + tab` on page load. ¿Queda claro? Pregunta lo que necesites.
-- En la portada de los trámites, bajo “Lo que necesitas para este trámite”, los requisitos con íconos se muestran en una grid de dos columnas en algunos tamaños de pantalla. Por ejemplo, en la primera fila muestra “DNI o NIE y tu nombre y apellidos.” y “Móvil, tableta u ordenador con internet.”, uno en cada columna. Usando lector de pantalla, el lector lee todo en una sola línea, por lo que el usuario no puede recorrer cada <li> con las flechas de arriba y abajo. Mostrar cada requisitio en una línea o fila. ¿Entendido? Dime si no queda claro. Pregunta lo necesario.
+Sin puntos de acción nuevos. Los tres anteriores se hicieron en v2.13 (ver «Cambios del lote v2.13»); falta que el propietario los pruebe.
+
+Revisados en v2.11 (falta que el propietario los pruebe; entorno: Orca + Firefox, Linux Mint):
+- **Flechas hasta el campo de búsqueda:** Orca se salta el campo vacío y se detiene si tiene texto. Se probará si el placeholder basta. Si no, queda como limitación pendiente. Tampoco se podía escribir al llegar con flechas; falta confirmar si se había pulsado Intro (modo foco).
+- **Mayús+Tab al cargar:** con Ctrl+Mayús+R o F5 el foco salía al navegador (con Enter en la dirección, o sin lector, iba bien). Se intenta enfocar el título al terminar la carga. Si sigue fallando, **limitación aceptada**.
+- **Hechos:** placeholder, su lectura al entrar en el campo, búsqueda vacía muestra todo, lupa en «Buscar».
+- **Descartado:** requisitos de la portada en una sola columna. Motivo del propietario: sí se leen correctamente en una cuadrícula de varias columnas. No retomar.
+- **Sin hacer por ahora:** ignorar «de», «del», «el» en la búsqueda (se prefiere mantenerlo sencillo).
 
 ### Aplazados a propósito (no tocar hasta que se decida):
 - **Nombre del botón de salto:** permitir que cada guía lo defina (p. ej. «No me corresponde: saltar este paso»). Hoy es «No me ha aparecido».
@@ -82,9 +92,9 @@ Cada método es una guía independiente. El índice enlaza a una página de sele
 - **Cl@ve como selección de método:** adaptar «Otras formas de registrarte» al mismo esquema.
 - **Métodos pendientes de vida laboral:** sustituir los tres marcadores.
 - **Verificar con fuentes oficiales** la guía de vida laboral (teléfono 91 541 02 91 y pantallas de la web).
-- Asegurarse de que todos los enlaces tengan un atributo aria-label que indique hacia donde van y si abren en una nueva pestaña, por ejemplo: aria-label="Ir al sitio oficial de la Agencia Tributaria (abre una nueva pestaña)“. Tengo una pregunta respecto a este punto. El lector de pantalla lee el aria-label?
+- Asegurarse de que todos los enlaces tengan un atributo aria-label que indique hacia donde van y si abren en una nueva pestaña, por ejemplo: aria-label="Ir al sitio oficial de la Agencia Tributaria (abre una nueva pestaña)“.
 - **Flechas y botones en la misma fila (Orca, Linux Mint):** en «Mi pantalla es diferente» / «Cambiar al lector de pantalla» y en «Volver» / «Continuar», con las flechas arriba/abajo el cursor del lector llega al primer botón pero no al segundo; solo se llega con Tab. Hipótesis (sin confirmar): los dos botones comparten línea visual (fila flex: `.row` y `.bar div`), y el lector los trata como una sola línea. Las flechas no mueven el foco por diseño y no se debe forzar con JavaScript (roving tabindex o manejadores de teclas), porque chocaría con el modo exploración de los lectores. Posible solución: que cada botón ocupe su propia línea (apilados siempre, o solo en modo lector). En v2.6 se apilan solo en modo lector; en modo visual siguen en fila. Falta probarlo.
-- **Firefox, modo responsive:** se pierden los botones «Volver» y «Continuar» anclados abajo (`.bar`, `position:fixed`). No ocurre en Chrome. Sin diagnosticar.
+- **Firefox, modo responsive (probablemente resuelto en v2.12, al dejar de ser fija la barra; falta probar):** se perdían los botones «Volver» y «Continuar» anclados abajo (`.bar`, `position:fixed`). No ocurre en Chrome. Sin diagnosticar.
 - **Anuncio doble:** al cambiar de paso se enfoca el título y además se actualiza la región `aria-live`. Confirmar al probar con lector de pantalla.
 - Otras ideas sin decidir: no mover el foco ni anunciar en la primera carga de la página.
 
@@ -166,3 +176,62 @@ Con NVDA y JAWS (Windows), VoiceOver (macOS e iOS) y TalkBack (Android):
 11. «Cl@ve» se ve en la misma línea y con el mismo tamaño en la lista de guías y en el resto de textos.
 12b. Refrescar en modo lector: se mantiene el modo. «Salir de la guía», título clicable y Atrás desde el inicio (URL sin «#inicio»).
 12. Filas de dos botones («Mi pantalla es diferente» / «Cambiar…», «Volver» / «Continuar»): probar la navegación con flechas en varios lectores y navegadores antes de decidir si se apilan (ver «Aplazados»).
+
+## Cambios del lote v2.10 (sobre v2.9)
+Archivos: `paginas.js`, `app.js`, `styles.css`, `index.html`, `img/portada-acompanamos.webp` (nuevo), `NOTAS.md`, `cambios.md`, `decisiones.md`. `guias/` y la cabecera no cambian.
+1. Inicio: sección «Te acompañamos paso a paso» con ilustración (tomada del fork, con permiso).
+2. Buscador de trámites sobre las guías de `guias/indice.js`, con aviso entre el buscador y la lista.
+3. Texto «No somos un organismo oficial» bajo el menú inferior.
+
+### Pruebas manuales pendientes de v2.10 (las hace el propietario)
+Sin probar en navegador ni con lectores de pantalla.
+- Buscar «clave», «medico», «xyz» y con el campo vacío, con el botón e Intro: se anuncia una vez y el foco no se mueve.
+- «Mostrar todos los trámites» vacía el campo, lo anuncia y deja el foco en el botón.
+- Abrir una guía y volver: campo vacío y lista completa.
+- Ilustración omitida por el lector. Contrastes, texto al 200 % y pantalla de 320 px.
+
+## Cambios del lote v2.11 (sobre v2.10)
+Archivos: `paginas.js`, `app.js`, `styles.css`, `NOTAS.md`, `cambios.md`, `decisiones.md`. Las guías no cambian.
+
+### Pruebas manuales pendientes de v2.11 (Orca + Firefox)
+- Desde las instrucciones, bajar con flechas: ¿se detiene en el campo vacío? Pulsar Intro y escribir.
+- Entrar en el campo: se oye «Buscar un trámite» y la frase nueva. ¿Se repite la frase?
+- Ctrl+Mayús+R y F5, luego Mayús+Tab: debe ir a «Accesibilidad». ¿El título se anuncia dos veces?
+- Buscar con el campo vacío (botón e Intro): se muestran y anuncian todos.
+
+## Cambios del lote v2.12 (sobre v2.11)
+Archivos: `app.js`, `styles.css`, las tres guías de `guias/`, `NOTAS.md`, `cambios.md`, `decisiones.md`.
+Diseño de portada y pasos tomado del PDF de la guía «Renovar mi demanda de empleo» (la guía **no** se ha añadido).
+
+### Pruebas manuales pendientes de v2.12
+- Con lector: ¿se oye el número de cada instrucción una sola vez? ¿Se entiende la lista?
+- Desde el título del paso, Mayús+Tab llega a «Salir de la guía».
+- «Anterior» con control por voz y con lector.
+- Los tres contrastes, texto al 200 % y móvil.
+
+### Para revisar
+- Algunas instrucciones citan dos círculos en una sola frase; separarlas exigiría cambiar el texto. Cl@ve: pasos 1, 8 y 9. Cita: p7, p24, p35, p45, p47 y p52 (ids).
+
+## Cambios del lote v2.13 (sobre v2.12)
+Archivos: `paginas.js`, `app.js`, `styles.css`, `guias/vida-laboral-sms.js` (una marca, sin cambiar textos), `NOTAS.md`, `cambios.md`, `decisiones.md`.
+1. Inicio: el aviso pasa encima del recuadro de búsqueda, y el recuento y la lista de trámites quedan dentro del recuadro.
+2. Pasos: un solo recuadro «Aviso» o «Avisos».
+3. Vida laboral, paso 1: recuadro «Tener en cuenta para este paso» con una lista, en ambos modos.
+
+### Pruebas manuales pendientes de v2.13
+- Inicio: buscar «clave», «xyz» y con el campo vacío; un solo anuncio y el foco no se mueve.
+- Inicio a 320 px, con texto al 200 % y los tres contrastes.
+- Vida laboral, paso 1, en ambos modos: se oyen el encabezado y la lista.
+- Cita presencial, pasos 23 y 24: se oye «Avisos» y una lista de 2.
+
+## Lote v2.14
+Guía «Renovar mi demanda de empleo en Galicia» (`#renovar-demanda-galicia`): 13 pasos, 15 ayudas y final propio.
+- Guías por bloques: `bloques: true`; las dibuja `bloques.js`. Campos nuevos opcionales: `carpeta`, `tiendas`, `ayudas`, `ayudasPortada`, `diferente`, `cierre`, `final`, y por paso `avisosCiegos`, `ayudaCiegos`, `tituloCiegos`. `oficial` pasa a ser opcional.
+- Rutas nuevas: `#<guía>/ayuda-<nombre>`.
+
+### Pruebas pendientes (propietario)
+Sin probar en navegador ni con lectores de pantalla.
+- Recorrer los 13 pasos en ambos modos, las 15 ayudas, «Volver al paso» y la pantalla final.
+- Capturas a 320 px, texto al 200 % y los tres contrastes.
+- Enlaces de tiendas y códigos QR. Revisar que las otras guías siguen igual.
+- Revisar paso 4 («Selecciona DNI o NIE…»): «Está en la siguiente pantalla» puede confundir.

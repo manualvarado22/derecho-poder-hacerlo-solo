@@ -5,8 +5,36 @@
 // como <h2>), html (contenido) y enInicio (marca «Inicio» en el menú).
 window.PAGINAS = {
   inicio: {
-    titulo: 'Guías para hacer trámites por tu cuenta',
-    html: '<p class="sub">Elige un trámite. La guía te acompaña paso a paso y tú realizas el trámite.</p>'
+    titulo: 'Te acompañamos paso a paso',
+    // sinTitulo: el <h2 id="foco"> va escrito dentro de html, para ponerlo junto a la ilustración.
+    sinTitulo: true,
+    // alt="": la ilustración es decorativa y el lector de pantalla la omite.
+    html: '<div class="hero"><div><h2 id="foco" tabindex="-1">Te acompañamos paso a paso</h2>' +
+      '<div class="note"><p><strong>Tú haces el trámite en la página oficial. Nosotros te acompañamos.</strong></p></div>' +
+      '<p>Lee, escucha y repite cada paso a tu ritmo.</p></div>' +
+      '<img src="img/portada-acompanamos.webp" alt="" width="625" height="431"></div>' +
+      '<h3>Guías para hacer trámites por tu cuenta</h3>' +
+      // El aviso va antes de la búsqueda, para leerlo antes de usarla.
+      '<div class="warn"><p><strong>Aviso.</strong> Las páginas oficiales pueden cambiar. Si no encuentras el trámite que buscas, utiliza el botón «Mostrar todos los trámites».</p></div>' +
+      // .buscador es el recuadro visual: contiene el formulario y los resultados. Los resultados van
+      // fuera del <form> para que la región «búsqueda» del lector solo incluya los controles.
+      // app.js (buscador) conecta los eventos. novalidate: los mensajes son nuestros.
+      '<div class="buscador"><form role="search" novalidate>' +
+      // Instrucciones visibles; se leen con las flechas antes de llegar al campo.
+      '<p id="buscar-ayuda">Escribe el nombre del trámite que buscas en la barra de búsqueda. Cuando lo hayas escrito, presiona el botón «Buscar».</p>' +
+      '<label for="buscar">Buscar un trámite</label>' +
+      // placeholder: texto de ejemplo visible. Se repite en #buscar-frase como descripción del campo
+      // porque no todos los lectores leen el placeholder. «hidden» evita que se lea como una línea
+      // más al recorrer con flechas; aria-describedby lo sigue leyendo al entrar en el campo.
+      '<input type="search" id="buscar" placeholder="Escribe parte o el nombre completo del trámite deseado" aria-describedby="buscar-frase" autocomplete="off" enterkeyhint="search">' +
+      '<span id="buscar-frase" hidden>Escribe parte o el nombre completo del trámite deseado</span>' +
+      // Lupa decorativa, oculta al lector. Va escrita aquí porque ICONOS (app.js) aún no existe.
+      '<button type="submit" class="btn primary"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Buscar</button>' +
+      '<p id="limpiar-ayuda">Para limpiar la búsqueda, presiona el botón «Mostrar todos los trámites».</p>' +
+      '<button type="button" class="btn" id="bTodos" aria-describedby="limpiar-ayuda">Mostrar todos los trámites</button>' +
+      '</form>' +
+      // app.js escribe aquí el recuento y añade debajo la lista de trámites.
+      '<p id="resultado"></p></div>'
   },
   acerca: {
     titulo: 'Acerca de',
